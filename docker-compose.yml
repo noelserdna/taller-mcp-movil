@@ -1,0 +1,44 @@
+# WordPress local para el taller «MCP en directo», versión Docker (Windows, Linux o macOS).
+# Se arranca con ./1-wordpress.sh — no hace falta usar este fichero a mano.
+services:
+  db:
+    image: mariadb:11.4
+    environment:
+      MARIADB_DATABASE: wordpress
+      MARIADB_USER: wordpress
+      MARIADB_PASSWORD: wordpress
+      MARIADB_ROOT_PASSWORD: root
+    volumes:
+      - db:/var/lib/mysql
+    restart: unless-stopped
+
+  wordpress:
+    image: wordpress:php8.3-apache
+    depends_on: [db]
+    ports:
+      # Solo accesible desde este ordenador.
+      - "127.0.0.1:8888:80"
+    # Para que WordPress pueda descargar la foto del móvil cuando este va por USB
+    # (adb forward deja el móvil en el localhost del ordenador, no en el del contenedor).
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: wordpress
+      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_DEBUG: "1"
+      WORDPRESS_CONFIG_EXTRA: |
+        define( 'WP_ENVIRONMENT_TYPE', 'local' );
+        define( 'WP_DEBUG_LOG', true );
+        define( 'WP_DEBUG_DISPLAY', false );
+        define( 'TALLER_MCP_HOST_ANFITRION', 'host.docker.internal' );
+    volumes:
+      - wp:/var/www/html
+      - ./plugins/mcp-adapter:/var/www/html/wp-content/plugins/mcp-adapter
+      - ./plugins/taller-mcp:/var/www/html/wp-content/plugins/taller-mcp
+    restart: unless-stopped
+
+volumes:
+  db:
+  wp:

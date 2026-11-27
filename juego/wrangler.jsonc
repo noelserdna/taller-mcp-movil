@@ -1,0 +1,6 @@
+{
+  // Tres en raya del taller «MCP en directo»: una sola página estática, sin código de servidor.
+  "name": "tres-en-raya-mcp",
+  "compatibility_date": "2026-11-01",
+  "assets": { "directory": "./public" }
+}

@@ -1,0 +1,30 @@
+{
+ "name": "Tres en raya · IA contra el público",
+ "short_name": "Tres en raya",
+ "description": "Tres en raya para practicar el control de un móvil con una IA por MCP: una persona pone la X y la IA pone la O.",
+ "lang": "es",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#03060f",
+ "theme_color": "#03060f",
+ "icons": [
+  {
+   "src": "icono-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icono-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icono-512-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

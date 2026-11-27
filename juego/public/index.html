@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Tres en raya: público contra la IA</title>
+<meta name="description" content="Tres en raya para practicar el control de un móvil con una IA por MCP.">
+<meta name="theme-color" content="#03060f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icono-192.png">
+<link rel="apple-touch-icon" href="icono-192.png">
+<style>
+  /* Estética de terminal de fósforo azul de los años ochenta: texto pálido en mayúsculas,
+     brillo, líneas de barrido y cursor parpadeante. Sin fuentes externas: funciona sin internet. */
+  :root { --fondo:#03060f; --tinta:#a9c9ee; --tenue:#4f6f96; --linea:#27405f; --brillo:rgba(150,195,255,.55); }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: radial-gradient(ellipse at center, #0b1630 0%, var(--fondo) 75%);
+    color: var(--tinta);
+    font-family: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, "Courier New", monospace;
+    font-weight: 700; text-transform: uppercase; letter-spacing: .06em;
+    text-shadow: 0 0 6px var(--brillo), 0 0 18px rgba(90,150,255,.25);
+    display: flex; flex-direction: column; justify-content: center; gap: 3.2vmin;
+    padding: 6vmin 7vmin; overflow: hidden;
+  }
+  /* Líneas de barrido y viñeta del tubo */
+  body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 2;
+    background: repeating-linear-gradient(to bottom, rgba(0,0,0,0) 0 2px, rgba(0,0,0,.28) 2px 3px); }
+  body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 3;
+    box-shadow: inset 0 0 18vmin rgba(0,0,0,.85); }
+  h1 { font-size: 5.4vmin; margin: 0; font-weight: 700; min-height: 1.3em; }
+  .linea { font-size: 5.4vmin; margin: 0; min-height: 2.6em; }
+  #leyenda { font-size: 3.8vmin; color: var(--tenue); margin: 0; }
+  #estado { font-size: 4.6vmin; min-height: 2.9em; margin: 0; }
+  #estado::after { content: "█"; margin-left: .25em; animation: parpadeo 1.1s steps(1) infinite; }
+  /* Filas y columnas de tamaño fijo: el tablero no cambia de forma aunque una fila esté vacía. */
+  #tablero { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr);
+             width: min(78vmin, 520px); height: min(78vmin, 520px); flex: none; align-self: center; }
+  .casilla {
+    background: transparent; border: 0; color: var(--tinta); padding: 0; line-height: 1;
+    min-width: 0; min-height: 0; overflow: hidden; display: flex; align-items: center; justify-content: center;
+    font: inherit; font-size: 19vmin; text-shadow: inherit;
+    border-right: .9vmin solid var(--tinta); border-bottom: .9vmin solid var(--tinta);
+    box-shadow: 0 0 10px rgba(120,170,255,.18);
+  }
+  .casilla:nth-child(3n) { border-right: 0; }
+  .casilla:nth-child(n+7) { border-bottom: 0; }
+  .casilla.gana { animation: parpadeo .7s steps(1) infinite; }
+  .casilla:active { background: rgba(150,195,255,.12); }
+  #nueva {
+    align-self: flex-start; font: inherit; font-size: 4.2vmin; color: var(--tinta); text-shadow: inherit;
+    background: transparent; border: 0; padding: 1.5vmin 0;
+  }
+  #nueva::before, #instalar::before { content: "> "; }
+  #instalar { align-self: flex-start; font: inherit; font-size: 4.2vmin; color: var(--tenue); text-shadow: inherit; background: transparent; border: 0; padding: 1.5vmin 0; }
+  #moraleja { font-size: 4.2vmin; margin: 0; min-height: 2.6em; }
+  /* Línea de voz: lo que la máquina dice en alto también se escribe en pantalla. */
+  #dicho { font-size: 4.2vmin; margin: 0; min-height: 2.6em; }
+  #dicho:not(:empty)::before { content: "> "; }
+  #aviso { font-size: 3.6vmin; margin: 0; color: var(--tenue); animation: parpadeo 1.1s steps(1) infinite; }
+  @keyframes parpadeo { 50% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { #estado::after, .casilla.gana { animation: none; } }
+</style>
+</head>
+<body>
+  <h1 id="saludo1" aria-label="Saludos, profesor Falken"></h1>
+  <p class="linea" id="saludo2" aria-label="¿Quiere jugar a un juego?"></p>
+  <p id="leyenda">Tres en raya · Público: X · IA: O</p>
+  <div id="tablero"></div>
+  <p id="estado" role="status" aria-live="polite"></p>
+  <p id="aviso" hidden>Toque la pantalla para activar la voz</p>
+  <p id="dicho" aria-live="polite"></p>
+  <button id="nueva" type="button">Nueva partida</button>
+  <button id="instalar" type="button" hidden>Instalar en el móvil</button>
+<script>
+  // El juego no tiene inteligencia propia: solo alterna turnos y detecta el final.
+  // La X la pone una persona tocando la pantalla; la O la pone la IA a través de MCP.
+  var NOMBRES = ['arriba izquierda','arriba centro','arriba derecha','centro izquierda','centro','centro derecha','abajo izquierda','abajo centro','abajo derecha'];
+  var LINEAS = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  var celdas, turno, fin;
+  var tablero = document.getElementById('tablero'), estado = document.getElementById('estado'), dicho = document.getElementById('dicho');
+
+  // Los nueve botones se crean una sola vez y después solo se actualizan: si se recrearan en cada
+  // jugada, un clic enviado por accesibilidad podría llegar a un botón que ya no existe.
+  var botones = NOMBRES.map(function (_, i) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.id = 'casilla-' + (i + 1);
+    b.addEventListener('click', function () { if (celdas[i] || fin) return; celdas[i] = turno; turno = turno === 'X' ? 'O' : 'X'; pintar(); });
+    tablero.appendChild(b);
+    return b;
+  });
+
+  function pintar() {
+    var gan = null;
+    LINEAS.forEach(function (l) { if (celdas[l[0]] && celdas[l[0]] === celdas[l[1]] && celdas[l[1]] === celdas[l[2]]) gan = l; });
+    var llenas = celdas.every(Boolean);
+    fin = !!gan || llenas;
+    estado.textContent = gan ? ('Fin: gana ' + celdas[gan[0]] + (celdas[gan[0]] === 'O' ? ' (la IA)' : ' (el público)'))
+                       : llenas ? 'Fin: empate'
+                       : ('Turno de ' + turno + (turno === 'O' ? ' (la IA)' : ' (el público)'));
+    celdas.forEach(function (v, i) {
+      var b = botones[i];
+      b.className = 'casilla ' + (v || '') + (gan && gan.indexOf(i) >= 0 ? ' gana' : '');
+      b.textContent = v || '';
+      b.setAttribute('aria-label', 'Casilla ' + (i + 1) + ', ' + NOMBRES[i] + ': ' + (v ? 'ocupada por ' + v : 'vacía'));
+    });
+    anunciarFin();
+  }
+  // --- Voz -----------------------------------------------------------------------------------
+  // Síntesis de voz del propio navegador, grave y lenta para que suene a máquina. Lo dicho se
+  // escribe a la vez en pantalla, letra a letra.
+  var tecleo = null;
+  function hablar(texto, alFallar) {
+    if (!('speechSynthesis' in window)) { if (alFallar) alFallar(); return; }
+    try {
+      speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(texto), empezo = false;
+      var voces = speechSynthesis.getVoices().filter(function (v) { return /^es/i.test(v.lang); });
+      if (voces.length) u.voice = voces[0];
+      u.lang = 'es-ES'; u.pitch = 0.2; u.rate = 0.8; u.volume = 1;
+      u.onstart = function () { empezo = true; };
+      u.onerror = function () { if (!empezo && alFallar) { var f = alFallar; alFallar = null; f(); } };
+      speechSynthesis.speak(u);
+      // Algunos navegadores bloquean la voz sin avisar: si al rato no ha empezado, se da por bloqueada.
+      if (alFallar) setTimeout(function () { if (!empezo && alFallar) { var f = alFallar; alFallar = null; speechSynthesis.cancel(); f(); } }, 2500);
+    } catch (e) { if (alFallar) alFallar(); }
+  }
+  function decir(texto) {
+    texto = String(texto || '').trim();
+    if (!texto) return;
+    clearInterval(tecleo);
+    var i = 0; dicho.textContent = '';
+    tecleo = setInterval(function () { dicho.textContent = texto.slice(0, ++i); if (i >= texto.length) clearInterval(tecleo); }, 45);
+    hablar(texto);
+  }
+  // Saludo al entrar: se escribe en la cabecera letra a letra y se intenta decir en alto.
+  // Si el navegador bloquea la voz (exige que alguien toque antes la página), se dice con el primer toque.
+  var SALUDO1 = 'Saludos, profesor Falken', SALUDO2 = '¿Quiere jugar a un juego?';
+  var vozPendiente = false, aviso = document.getElementById('aviso');
+  function escribir(el, texto, luego) {
+    var i = 0; el.textContent = '';
+    var t = setInterval(function () { el.textContent = texto.slice(0, ++i); if (i >= texto.length) { clearInterval(t); if (luego) luego(); } }, 55);
+  }
+  function saludar() {
+    escribir(document.getElementById('saludo1'), SALUDO1, function () { setTimeout(function () { escribir(document.getElementById('saludo2'), SALUDO2); }, 350); });
+    hablar(SALUDO1 + '. ' + SALUDO2, function () { vozPendiente = true; aviso.hidden = false; });
+  }
+  // En pantallas táctiles el navegador solo da permiso al soltar el dedo (click), no al apoyarlo.
+  document.addEventListener('click', function () {
+    if (!vozPendiente) return;
+    vozPendiente = false; aviso.hidden = true;
+    hablar(SALUDO1 + '. ' + SALUDO2);
+  }, true);
+  var finAnunciado = false;
+  function anunciarFin() {
+    if (!fin || finAnunciado) return;
+    finAnunciado = true;
+    var gana = estado.textContent.indexOf('gana O') >= 0 ? 'Fin de la partida. Gana la máquina.'
+             : estado.textContent.indexOf('gana X') >= 0 ? 'Fin de la partida. Gana el público.'
+             : 'Extraño juego. La única forma de ganar es no jugar.';
+    setTimeout(function () { decir(gana); }, 500);
+  }
+  function nueva() { celdas = Array(9).fill(''); turno = 'X'; fin = false; finAnunciado = false; dicho.textContent = ''; pintar(); }
+  document.getElementById('nueva').addEventListener('click', function () { nueva(); decir('¿Otra partida, profesor?'); });
+  nueva();
+  if (speechSynthesis && speechSynthesis.getVoices().length === 0 && 'onvoiceschanged' in speechSynthesis) {
+    var hecho = false, ir = function () { if (!hecho) { hecho = true; saludar(); } };
+    speechSynthesis.onvoiceschanged = ir; setTimeout(ir, 700);
+  } else { saludar(); }
+
+  // --- Aplicación instalable ---------------------------------------------------------------
+  if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js').catch(function () {}); }
+  var oferta = null, btnInstalar = document.getElementById('instalar');
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); oferta = e; btnInstalar.hidden = false; });
+  btnInstalar.addEventListener('click', function () { if (!oferta) return; oferta.prompt(); oferta = null; btnInstalar.hidden = true; });
+  window.addEventListener('appinstalled', function () { btnInstalar.hidden = true; });
+</script>
+</body>
+</html>

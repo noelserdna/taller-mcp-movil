@@ -1,0 +1,5 @@
+.credenciales
+.credenciales-movil
+eventos/*.log
+eventos/*.jsonl
+node_modules/
