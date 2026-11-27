@@ -18,9 +18,11 @@ La demo del taller cabe en una frase:
 Instala [Claude Code](https://claude.com/claude-code), abre una terminal en una carpeta vacía,
 escribe `claude` y pega este prompt. Hará todos los pasos y solo te parará para lo que exige tus
 manos (aceptar avisos en el móvil, conceder la Accesibilidad, reiniciar Claude Code).
+Si ya lo tienes todo montado, solo lo comprueba y responde con una lista de checks: ✅, ❌ con
+su arreglo o ✋ si te toca a ti, y «Todo en verde» al final.
 
 ```text
-Quiero montar el taller «MCP en directo» en este ordenador para controlar mi móvil Android con MCP.
+Antes de hacer nada, comprueba qué está ya hecho y no lo repitas. Quiero montar el taller «MCP en directo» en este ordenador para controlar mi móvil Android con MCP.
 
 1. Clona https://github.com/noelserdna/taller-mcp-movil en esta carpeta y lee su CLAUDE.md y su README.md antes de nada.
 2. Mira qué sistema tengo y qué falta de esto: git, adb (platform-tools), scrcpy y Docker. Instala lo que falte con el gestor de paquetes de mi sistema (winget en Windows, Homebrew en macOS). Si hace falta permiso de administrador, reiniciar o abrir Docker Desktop, avísame y espera.
@@ -31,6 +33,20 @@ Quiero montar el taller «MCP en directo» en este ordenador para controlar mi m
 7. Dime cuándo tengo que cerrar y abrir Claude Code para que cargue los servidores MCP.
 
 No muestres en pantalla ni copies a ningún documento los tokens ni las contraseñas.
+
+Al terminar (o si ya estaba todo hecho), responde solo con esta lista de comprobación, una línea por punto: ✅ si está bien, ❌ si falla (y cómo lo arreglas) o ✋ si me toca a mí:
+- Git, adb, scrcpy y Docker instalados
+- Docker en marcha
+- WordPress responde en http://localhost:8888
+- Servidor MCP wordpress-local registrado
+- Móvil conectado («device» en adb devices)
+- App Android Remote Control MCP instalada
+- Accesibilidad de la app enlazada
+- Servidor del móvil responde (adb forward activo)
+- Servidor MCP android-redmi registrado
+- bash 3-comprobar.sh sin fallos
+- Claude Code reiniciado con los dos servidores cargados
+Cierra con una línea: «Todo en verde» si todo es ✅, o qué falta.
 ```
 
 La [guía](https://noelserdna.github.io/taller-mcp-movil/) tiene un prompt así en cada sección: preparar

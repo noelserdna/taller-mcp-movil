@@ -103,6 +103,8 @@ figure{margin:1.6rem 0}
 figcaption{font-size:.88rem;color:var(--muted);margin-top:.5rem;max-width:68ch}
 figure .diagram{margin:0}
 .diagram .t13{font-size:13px}
+.resultado pre{font-family:var(--f-mono);font-size:.84rem;line-height:1.7;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:.9rem 1.1rem;margin:.4rem 0 .6rem;overflow-x:auto}
+.resultado b{color:var(--accent)}
 /* Presentación: carrusel horizontal con scroll-snap, una diapositiva 16:9 por pantalla */
 .deck{max-width:1200px;margin:1.2rem auto 0;scroll-margin-top:1rem}
 .deck-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.6rem;padding:.6rem 0}
@@ -428,7 +430,7 @@ dl.glos dt:target+dd{background:var(--accent-soft);border-radius:6px;padding:.2r
 <div class="cmd"><div class="os">Windows · PowerShell</div><pre><code>irm https://claude.ai/install.ps1 | iex</code></pre></div>
 <div class="cmd"><div class="os">macOS o Linux</div><pre><code>curl -fsSL https://claude.ai/install.sh | bash</code></pre></div>
 <p>Crea una carpeta vacía, abre una terminal en ella, escribe <code>claude</code> y pega esto. Monta el taller completo: el móvil con el servidor dentro (parte B), por cable, y el WordPress de la demo.</p>
-<div class="cmd ia"><div class="os">Prompt para Claude Code · todo el taller</div><pre><code>Quiero montar el taller «MCP en directo» en este ordenador para controlar mi móvil Android con MCP.
+<div class="cmd ia"><div class="os">Prompt para Claude Code · todo el taller</div><pre><code>Antes de hacer nada, comprueba qué está ya hecho y no lo repitas. Quiero montar el taller «MCP en directo» en este ordenador para controlar mi móvil Android con MCP.
 
 1. Clona https://github.com/noelserdna/taller-mcp-movil en esta carpeta y lee su CLAUDE.md y su README.md antes de nada.
 2. Mira qué sistema tengo y qué falta de esto: git, adb (platform-tools), scrcpy y Docker. Instala lo que falte con el gestor de paquetes de mi sistema (winget en Windows, Homebrew en macOS). Si hace falta permiso de administrador, reiniciar o abrir Docker Desktop, avísame y espera.
@@ -438,7 +440,21 @@ dl.glos dt:target+dd{background:var(--accent-soft);border-radius:6px;padding:.2r
 6. Ejecuta bash 2-movil.sh y luego bash 3-comprobar.sh. Arregla lo que falle.
 7. Dime cuándo tengo que cerrar y abrir Claude Code para que cargue los servidores MCP.
 
-No muestres en pantalla ni copies a ningún documento los tokens ni las contraseñas.</code></pre></div>
+No muestres en pantalla ni copies a ningún documento los tokens ni las contraseñas.
+
+Al terminar (o si ya estaba todo hecho), responde solo con esta lista de comprobación, una línea por punto: ✅ si está bien, ❌ si falla (y cómo lo arreglas) o ✋ si me toca a mí:
+- Git, adb, scrcpy y Docker instalados
+- Docker en marcha
+- WordPress responde en http://localhost:8888
+- Servidor MCP wordpress-local registrado
+- Móvil conectado («device» en adb devices)
+- App Android Remote Control MCP instalada
+- Accesibilidad de la app enlazada
+- Servidor del móvil responde (adb forward activo)
+- Servidor MCP android-redmi registrado
+- bash 3-comprobar.sh sin fallos
+- Claude Code reiniciado con los dos servidores cargados
+Cierra con una línea: «Todo en verde» si todo es ✅, o qué falta.</code></pre></div>
 <p class="tu"><b>Lo que harás tú:</b> aceptar la depuración USB en el móvil, conceder la Accesibilidad a la app (y, si sale en gris, «Permitir ajustes restringidos»), aceptar los avisos de administrador de Windows y reiniciar Claude Code al final.</p>
 <figure>
 <div class="diagram" role="img" aria-label="Reparto del trabajo en el atajo. La IA clona el repositorio e instala lo que falta; tú aceptas la depuración USB; la IA instala la app y WordPress; tú concedes la Accesibilidad; la IA configura, conecta y comprueba; tú reinicias Claude Code.">
@@ -474,11 +490,33 @@ No muestres en pantalla ni copies a ningún documento los tokens ni las contrase
 </div>
 <figcaption>Con el prompt del atajo, la IA hace todo lo que se puede hacer desde el ordenador y te avisa en los tres momentos en que hace falta tu mano en el móvil o en Claude Code.</figcaption>
 </figure>
+<p class="tu"><b>Si ya lo tenías todo montado</b>, la IA solo comprueba y responde algo así:</p>
+<div class="resultado" role="img" aria-label="Ejemplo de respuesta con todas las comprobaciones en verde"><pre>✅ Git, adb, scrcpy y Docker instalados
+✅ Docker en marcha
+✅ WordPress responde en http://localhost:8888
+✅ Servidor MCP wordpress-local registrado
+✅ Móvil conectado («device» en adb devices)
+✅ App Android Remote Control MCP instalada
+✅ Accesibilidad de la app enlazada
+✅ Servidor del móvil responde (adb forward activo)
+✅ Servidor MCP android-redmi registrado
+✅ bash 3-comprobar.sh sin fallos
+✅ Claude Code reiniciado con los dos servidores cargados
+<b>Todo en verde</b></pre></div>
+<p class="tu">Si algo sale en ❌, la línea dice cómo lo arregla; si sale ✋, es algo que tienes que hacer tú en el móvil o en el ordenador.</p>
 <p>Si prefieres entender cada pieza, sigue los pasos de las secciones siguientes; cada una tiene también su propio prompt.</p>
 
 <h2 id="windows">Si usas Windows</h2>
 <p>Montamos el taller en un Mac y el 27 de noviembre de 2026 lo repetimos de cero en un portátil con Windows 10: la parte B, la demo con WordPress, el juego y la proyección de la pantalla funcionaron. La parte A (mobile-mcp) no la probamos en Windows. Estas son las diferencias que encontramos.</p>
-<div class="cmd ia"><div class="os">Prompt para Claude Code · preparar Windows</div><pre><code>Estoy en Windows. Comprueba si tengo Git, adb (Google.PlatformTools), scrcpy (Genymobile.scrcpy) y Docker Desktop (Docker.DockerDesktop), e instala con winget lo que falte. Si Docker Desktop pide permisos de administrador o reiniciar, avísame y espera; después ábrelo y espera a que el motor esté en marcha. Recuerda que esta terminal no verá el PATH nuevo: usa las rutas completas mientras tanto y dime si tengo que reiniciar Claude Code. Para los comandos de adb con rutas usa Git Bash con MSYS_NO_PATHCONV=1.</code></pre></div>
+<div class="cmd ia"><div class="os">Prompt para Claude Code · preparar Windows</div><pre><code>Antes de hacer nada, comprueba qué está ya hecho y no lo repitas. Estoy en Windows. Comprueba si tengo Git, adb (Google.PlatformTools), scrcpy (Genymobile.scrcpy) y Docker Desktop (Docker.DockerDesktop), e instala con winget lo que falte. Si Docker Desktop pide permisos de administrador o reiniciar, avísame y espera; después ábrelo y espera a que el motor esté en marcha. Recuerda que esta terminal no verá el PATH nuevo: usa las rutas completas mientras tanto y dime si tengo que reiniciar Claude Code. Para los comandos de adb con rutas usa Git Bash con MSYS_NO_PATHCONV=1.
+
+Al terminar (o si ya estaba todo hecho), responde solo con esta lista de comprobación, una línea por punto: ✅ si está bien, ❌ si falla (y cómo lo arreglas) o ✋ si me toca a mí:
+- Git instalado
+- adb instalado
+- scrcpy instalado
+- Docker Desktop instalado y en marcha
+- La terminal encuentra los cuatro programas (si no, reiniciar Claude Code)
+Cierra con una línea: «Todo en verde» si todo es ✅, o qué falta.</code></pre></div>
 <p class="tu"><b>Lo que harás tú:</b> aceptar el aviso de administrador de Docker Desktop y, si te lo pide, reiniciar Windows.</p>
 <ol class="steps">
   <li><div>
@@ -523,11 +561,19 @@ winget install Docker.DockerDesktop</code></pre></div>
 </ol>
 
 <h2 id="parte-a">Parte A: desde el ordenador, con mobile-mcp</h2>
-<div class="cmd ia"><div class="os">Prompt para Claude Code · parte A</div><pre><code>Monta mobile-mcp para controlar mi Android desde este ordenador:
+<div class="cmd ia"><div class="os">Prompt para Claude Code · parte A</div><pre><code>Antes de hacer nada, comprueba qué está ya hecho y no lo repitas. Monta mobile-mcp para controlar mi Android desde este ordenador:
 1. Instala adb (platform-tools) con el gestor de paquetes de mi sistema si no lo tengo.
 2. Ejecuta adb devices. Si el móvil no aparece o sale «unauthorized», dime exactamente qué tengo que activar o aceptar en el teléfono (Opciones de desarrollador, Depuración USB y, si es un Xiaomi, «Depuración USB (ajustes de seguridad)») y espera.
 3. Registra el servidor en Claude Code con el nombre mobile, la versión fijada @mobilenext/mobile-mcp@1.0.20 y la telemetría desactivada (MOBILEMCP_DISABLE_TELEMETRY=1). En Windows, envuelve npx con cmd /c.
-4. Dime cuándo reiniciar Claude Code.</code></pre></div>
+4. Dime cuándo reiniciar Claude Code.
+
+Al terminar (o si ya estaba todo hecho), responde solo con esta lista de comprobación, una línea por punto: ✅ si está bien, ❌ si falla (y cómo lo arreglas) o ✋ si me toca a mí:
+- adb instalado
+- Móvil en estado «device» en adb devices
+- Servidor MCP mobile registrado con la versión 1.0.20
+- Telemetría de mobile-mcp desactivada
+- Claude Code reiniciado con mobile cargado
+Cierra con una línea: «Todo en verde» si todo es ✅, o qué falta.</code></pre></div>
 <p class="tu"><b>Lo que harás tú:</b> activar las opciones de desarrollador en el móvil, aceptar la depuración USB y reiniciar Claude Code.</p>
 <ol class="steps">
   <li><div>
@@ -566,7 +612,14 @@ winget install Docker.DockerDesktop</code></pre></div>
     <div class="cmd"><pre><code>adb tcpip 5555
 adb connect 192.168.1.50:5555</code></pre></div>
     <p>Ya puedes desenchufar. Este modo se pierde al reiniciar el teléfono: hay que repetir los dos comandos con el cable.</p>
-    <div class="cmd ia"><div class="os">Prompt para Claude Code · sin cable</div><pre><code>Pasa el móvil a adb por Wi‑Fi: averigua su IP con adb (interfaz wlan0), ejecuta adb tcpip 5555, conéctate a esa IP y comprueba con adb devices que aparece por red. Después dime que ya puedo quitar el cable.</code></pre></div>
+    <div class="cmd ia"><div class="os">Prompt para Claude Code · sin cable</div><pre><code>Pasa el móvil a adb por Wi‑Fi: averigua su IP con adb (interfaz wlan0), ejecuta adb tcpip 5555, conéctate a esa IP y comprueba con adb devices que aparece por red. Después dime que ya puedo quitar el cable.
+
+Al terminar (o si ya estaba todo hecho), responde solo con esta lista de comprobación, una línea por punto: ✅ si está bien, ❌ si falla (y cómo lo arreglas) o ✋ si me toca a mí:
+- IP del móvil encontrada
+- adb escuchando por Wi‑Fi en el puerto 5555
+- Móvil conectado por red en adb devices
+- Se puede quitar el cable
+Cierra con una línea: «Todo en verde» si todo es ✅, o qué falta.</code></pre></div>
     <div class="note info"><b>Sin cable desde el principio</b>Desde Android 11 existe «Depuración inalámbrica» en las opciones de desarrollador: eliges «Vincular dispositivo con código», y en el ordenador ejecutas <code>adb pair IP:PUERTO</code> y después <code>adb connect IP:PUERTO</code> con los datos que muestra la pantalla. En el taller usamos el método anterior, que es el que tenemos comprobado.</div>
   </div></li>
   <li><div>
@@ -580,7 +633,7 @@ adb connect 192.168.1.50:5555</code></pre></div>
 <h2 id="parte-b">Parte B: el servidor dentro del móvil</h2>
 <p>Ahora el servidor MCP es una app del propio teléfono. El asistente se conecta a ella por HTTP; adb deja de hacer falta.</p>
 <div class="note risk"><b>No mezcles las dos partes</b>mobile-mcp deja en el teléfono un proceso auxiliar que sigue vivo media hora. Mientras existe, Android suspende todos los servicios de Accesibilidad y la app de esta parte no funciona. Antes de empezar, ciérralo: <code>adb shell pkill -f mobilecli</code>.</div>
-<div class="cmd ia"><div class="os">Prompt para Claude Code · parte B, por cable</div><pre><code>Configura Android Remote Control MCP en mi móvil, que está conectado por USB con adb:
+<div class="cmd ia"><div class="os">Prompt para Claude Code · parte B, por cable</div><pre><code>Antes de hacer nada, comprueba qué está ya hecho y no lo repitas. Configura Android Remote Control MCP en mi móvil, que está conectado por USB con adb:
 1. Si hay un proceso mobilecli vivo en el móvil, ciérralo.
 2. Comprueba si está instalada la app com.danielealbano.androidremotecontrolmcp. Si no, descarga el APK «-gms-release» de la última versión en https://github.com/danielealbano/android-remote-control-mcp/releases e instálalo con adb install.
 3. Explícame cómo conceder la Accesibilidad a la app desde los ajustes del teléfono (no la actives por adb) y espera a que te lo confirme.
@@ -588,7 +641,22 @@ adb connect 192.168.1.50:5555</code></pre></div>
 5. Configura la app con el broadcast ADB_CONFIGURE: token activado, OAuth y túnel desactivados, escucha en 127.0.0.1, puerto 8080, las cinco herramientas de shell desactivadas y escritura solo en builtin:pictures.
 6. Arranca el servidor, haz adb forward tcp:8080 tcp:8080 y comprueba que http://localhost:8080/health responde.
 7. Registra el servidor en Claude Code como android-mimovil, con la URL http://localhost:8080/mcp y el token en la cabecera Authorization: Bearer.
-8. Dime qué permisos de la app tengo que conceder yo (notificaciones, acceso a notificaciones y cámara) y cuándo reiniciar Claude Code.</code></pre></div>
+8. Dime qué permisos de la app tengo que conceder yo (notificaciones, acceso a notificaciones y cámara) y cuándo reiniciar Claude Code.
+
+Al terminar (o si ya estaba todo hecho), responde solo con esta lista de comprobación, una línea por punto: ✅ si está bien, ❌ si falla (y cómo lo arreglas) o ✋ si me toca a mí:
+- Sin proceso mobilecli en el móvil
+- App instalada
+- Accesibilidad enlazada
+- Token generado y guardado (sin mostrarlo)
+- Shell desactivado, OAuth y túnel apagados
+- Escucha en 127.0.0.1, puerto 8080
+- Escritura solo en Pictures
+- Servidor arrancado y /health responde
+- adb forward tcp:8080 activo
+- Servidor MCP android-mimovil registrado
+- Permisos de notificaciones y cámara concedidos
+- Claude Code reiniciado
+Cierra con una línea: «Todo en verde» si todo es ✅, o qué falta.</code></pre></div>
 <p class="tu"><b>Lo que harás tú:</b> conceder la Accesibilidad y los permisos en el móvil y reiniciar Claude Code. <b>Por Wi‑Fi en vez de cable:</b> añade al prompt «escucha en 0.0.0.0 y usa la IP del móvil en vez de localhost, sin adb forward».</p>
 <ol class="steps">
   <li><div>
@@ -710,7 +778,14 @@ adb shell am broadcast -a $P.ADB_CONFIGURE \
 
 <h2 id="web">Del móvil a la web</h2>
 <p>Lo interesante empieza al combinar servidores. En el taller una sola frase encadena el teléfono con un WordPress que también habla MCP gracias al <a href="https://github.com/WordPress/mcp-adapter">MCP Adapter</a>, el plugin oficial que expone las acciones de WordPress como herramientas:</p>
-<div class="cmd ia"><div class="os">Prompt para Claude Code · la demo</div><pre><code>Mira las notificaciones de mi móvil, haz una foto y publica un borrador en la web con ella. En el borrador resume las notificaciones sin copiar remitentes ni textos.</code></pre></div>
+<div class="cmd ia"><div class="os">Prompt para Claude Code · la demo</div><pre><code>Mira las notificaciones de mi móvil, haz una foto y publica un borrador en la web con ella. En el borrador resume las notificaciones sin copiar remitentes ni textos.
+
+Al terminar (o si ya estaba todo hecho), responde solo con esta lista de comprobación, una línea por punto: ✅ si está bien, ❌ si falla (y cómo lo arreglas) o ✋ si me toca a mí:
+- Notificaciones leídas (solo cuántas hay)
+- Foto hecha
+- Enlace temporal de la foto creado
+- Borrador creado en WordPress, con su enlace para editarlo
+Cierra con una línea: «Demo completa» si todo es ✅, o qué falta.</code></pre></div>
 <p>La secuencia real de herramientas es esta:</p>
 <div class="tw"><table>
   <thead><tr><th>Servidor</th><th>Herramienta</th><th>Qué hace</th></tr></thead>
@@ -756,11 +831,29 @@ adb shell am broadcast -a $P.ADB_CONFIGURE \
 </div>
 <figcaption>Con el móvil por cable, la foto llega a WordPress en tres pasos: el móvil da un enlace temporal, Claude Code se lo pasa a WordPress y WordPress descarga la foto. Por el camino cruza el portátil dos veces: por <code>host.docker.internal</code> para salir del contenedor y por <code>adb forward</code> para llegar al móvil.</figcaption>
 </figure>
-<div class="cmd ia"><div class="os">Prompt para Claude Code · el WordPress de la demo</div><pre><code>Monta el WordPress del taller con MCP. Si no está en esta carpeta, clona https://github.com/noelserdna/taller-mcp-movil. Comprueba que Docker está en marcha (si no, dime que abra Docker Desktop y espera) y ejecuta bash 1-wordpress.sh. Al acabar ejecuta bash 3-comprobar.sh, dime si wordpress-local quedó registrado y cuándo reiniciar Claude Code. No muestres las contraseñas de .credenciales.</code></pre></div>
+<div class="cmd ia"><div class="os">Prompt para Claude Code · el WordPress de la demo</div><pre><code>Antes de hacer nada, comprueba qué está ya hecho y no lo repitas. Monta el WordPress del taller con MCP. Si no está en esta carpeta, clona https://github.com/noelserdna/taller-mcp-movil. Comprueba que Docker está en marcha (si no, dime que abra Docker Desktop y espera) y ejecuta bash 1-wordpress.sh. Al acabar ejecuta bash 3-comprobar.sh, dime si wordpress-local quedó registrado y cuándo reiniciar Claude Code. No muestres las contraseñas de .credenciales.
+
+Al terminar (o si ya estaba todo hecho), responde solo con esta lista de comprobación, una línea por punto: ✅ si está bien, ❌ si falla (y cómo lo arreglas) o ✋ si me toca a mí:
+- Docker en marcha
+- WordPress responde en http://localhost:8888
+- El MCP de WordPress responde
+- Servidor MCP wordpress-local registrado
+- Claude Code reiniciado con wordpress-local cargado
+Cierra con una línea: «Todo en verde» si todo es ✅, o qué falta.</code></pre></div>
 <p class="tu"><b>Lo que harás tú:</b> abrir Docker Desktop si no estaba en marcha y reiniciar Claude Code. Después, pide la demo con la frase de arriba.</p>
 
 <h2 id="problemas">Problemas que nos encontramos</h2>
-<div class="cmd ia"><div class="os">Prompt para Claude Code · diagnóstico</div><pre><code>Algo no funciona con el móvil. Diagnostica sin cambiar nada todavía: estado de adb devices; si el servicio de Accesibilidad de Android Remote Control MCP está enlazado (adb shell dumpsys accessibility, busca «Bound services»); si hay un proceso mobilecli vivo; si la pantalla está encendida; si sigue el adb forward y si el servidor responde en /health. Si estás en la carpeta del taller, ejecuta también bash 3-comprobar.sh. Dime la causa más probable según la tabla de problemas de https://noelserdna.github.io/taller-mcp-movil/#problemas y propón el arreglo antes de aplicarlo.</code></pre></div>
+<div class="cmd ia"><div class="os">Prompt para Claude Code · diagnóstico</div><pre><code>Algo no funciona con el móvil. Diagnostica sin cambiar nada todavía: estado de adb devices; si el servicio de Accesibilidad de Android Remote Control MCP está enlazado (adb shell dumpsys accessibility, busca «Bound services»); si hay un proceso mobilecli vivo; si la pantalla está encendida; si sigue el adb forward y si el servidor responde en /health. Si estás en la carpeta del taller, ejecuta también bash 3-comprobar.sh. Dime la causa más probable según la tabla de problemas de https://noelserdna.github.io/taller-mcp-movil/#problemas y propón el arreglo antes de aplicarlo.
+
+Al terminar (o si ya estaba todo hecho), responde solo con esta lista de comprobación, una línea por punto: ✅ si está bien, ❌ si falla (y cómo lo arreglas) o ✋ si me toca a mí:
+- Móvil en adb devices
+- Accesibilidad enlazada
+- Sin proceso mobilecli
+- Pantalla encendida y desbloqueada
+- adb forward activo
+- Servidor del móvil responde en /health
+- bash 3-comprobar.sh (si estás en la carpeta del taller)
+Cierra con una línea: «Todo en verde» si todo es ✅, o qué falta.</code></pre></div>
 <div class="tw"><table>
   <thead><tr><th>Síntoma</th><th>Causa</th><th>Solución</th></tr></thead>
   <tbody>
@@ -795,8 +888,25 @@ adb shell am broadcast -a $P.ADB_CONFIGURE \
   <li><label><input type="checkbox" id="s10"><span><b>Apaga el servidor</b> y la depuración USB cuando termines.</span></label></li>
 </ul>
 <div class="note"><b>Ten presente</b>Los interruptores de la app evitan errores, pero no son una barrera frente a quien ya tiene el token: con Accesibilidad, un cliente puede tocar los propios ajustes de la app. La llave de todo es el token.</div>
-<div class="cmd ia"><div class="os">Prompt para Claude Code · revisión de seguridad</div><pre><code>Revisa la seguridad de mi montaje sin mostrar ningún token ni contraseña: si el servidor del móvil exige token, si las herramientas de shell están desactivadas, en qué dirección escucha, si el túnel está apagado, qué permisos tiene la app (cámara, ubicación, micrófono) y, si uso mobile-mcp, si tiene la telemetría desactivada y una versión fijada. Repasa la lista de seguridad de https://noelserdna.github.io/taller-mcp-movil/#seguridad y dime qué cambiarías, sin cambiar nada hasta que te lo diga.</code></pre></div>
-<div class="cmd ia"><div class="os">Prompt para Claude Code · al terminar</div><pre><code>Hemos terminado. Para WordPress con bash 1-wordpress.sh stop (sin borrar datos), quita el adb forward, para el servidor de la app del móvil y quita de Claude Code los servidores MCP del taller. Después dime cómo apagar yo la depuración USB en el teléfono.</code></pre></div>
+<div class="cmd ia"><div class="os">Prompt para Claude Code · revisión de seguridad</div><pre><code>Revisa la seguridad de mi montaje sin mostrar ningún token ni contraseña: si el servidor del móvil exige token, si las herramientas de shell están desactivadas, en qué dirección escucha, si el túnel está apagado, qué permisos tiene la app (cámara, ubicación, micrófono) y, si uso mobile-mcp, si tiene la telemetría desactivada y una versión fijada. Repasa la lista de seguridad de https://noelserdna.github.io/taller-mcp-movil/#seguridad y dime qué cambiarías, sin cambiar nada hasta que te lo diga.
+
+Al terminar (o si ya estaba todo hecho), responde solo con esta lista de comprobación, una línea por punto: ✅ si está bien, ❌ si falla (y cómo lo arreglas) o ✋ si me toca a mí:
+- El servidor del móvil exige token
+- Herramientas de shell desactivadas
+- Escucha en 127.0.0.1 (si es 0.0.0.0, dime en qué red)
+- Túnel apagado
+- Ubicación y micrófono sin conceder
+- mobile-mcp sin telemetría y con versión fijada (si lo uso)
+Cierra con una línea: «Todo en verde» si todo es ✅, o qué falta.</code></pre></div>
+<div class="cmd ia"><div class="os">Prompt para Claude Code · al terminar</div><pre><code>Hemos terminado. Para WordPress con bash 1-wordpress.sh stop (sin borrar datos), quita el adb forward, para el servidor de la app del móvil y quita de Claude Code los servidores MCP del taller. Después dime cómo apagar yo la depuración USB en el teléfono.
+
+Al terminar (o si ya estaba todo hecho), responde solo con esta lista de comprobación, una línea por punto: ✅ si está bien, ❌ si falla (y cómo lo arreglas) o ✋ si me toca a mí:
+- WordPress parado
+- adb forward quitado
+- Servidor del móvil parado
+- Servidores MCP del taller quitados de Claude Code
+- Depuración USB apagada en el teléfono
+Cierra con una línea: «Todo apagado» si todo es ✅, o qué falta.</code></pre></div>
 
 <h2 id="iphone">¿Y en iPhone?</h2>
 <p>Apple no ofrece nada equivalente a adb ni permite un servicio de accesibilidad de terceros, así que no existe un servidor MCP dentro del iPhone. Lo que hay hoy:</p>

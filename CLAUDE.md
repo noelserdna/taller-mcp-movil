@@ -31,6 +31,10 @@ Los scripts son de Bash: en Windows se ejecutan en **Git Bash**, no en PowerShel
    esta misma carpeta.
 5. Prueba la demo (más abajo) y di con claridad qué ha funcionado y qué no.
 
+Lo que ya esté hecho no se repite: compruébalo y sigue. Responde siempre con una **lista de checks**,
+una línea por punto: ✅ si está bien, ❌ si falla (con cómo lo arreglas) o ✋ si depende de la persona.
+Cierra con «Todo en verde» o con lo que falta.
+
 Si algo de un script falla, arréglalo en el script (no lo rodees a mano) y cuenta qué has cambiado.
 
 ## Los dos servidores MCP
