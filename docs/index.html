@@ -222,6 +222,9 @@ ol.steps.carrusel>li::before{font-size:1rem}
 .slide code{overflow-wrap:anywhere}
 .slide .nota{font-size:clamp(.85rem,1.2vw,1.05rem);color:var(--muted)}
 a.def{color:inherit;text-decoration:underline dotted var(--accent);text-decoration-thickness:2px;text-underline-offset:3px}
+.deck>.slide{border:1px solid var(--line);border-radius:16px;background:var(--surface);aspect-ratio:auto;padding-block:clamp(1.5rem,4vw,3rem)}
+.hero-ctl{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;margin-top:1.2rem}
+.hero-ctl a{font:500 .85rem var(--f-mono)}
 .deck:fullscreen{background:var(--bg);margin:0;max-width:none;display:flex;flex-direction:column;padding:0}
 .deck:fullscreen .slides{flex:1;border:0;border-radius:0}
 .deck:fullscreen .slide{aspect-ratio:auto;height:100%}
@@ -239,20 +242,22 @@ dl.glos dt:target+dd{background:var(--accent-soft);border-radius:6px;padding:.2r
 
 </style>
 
-<section class="deck" id="presentacion" aria-roledescription="presentación" aria-label="Presentación del taller">
-  <div class="deck-bar">
-    <span class="deck-num" aria-live="polite">Diapositiva <span id="d-n">1</span> de <span id="d-t">10</span></span>
-    <div class="deck-ctl">
-      <button type="button" id="d-prev" aria-label="Diapositiva anterior">← Anterior</button>
-      <button type="button" id="d-next" aria-label="Diapositiva siguiente">Siguiente →</button>
-      <button type="button" id="d-full" hidden>Pantalla completa</button>
-      <button type="button" class="presentar">▶ Presentar todo</button>
-      <a href="#guia">Ir a la guía ↓</a>
+<section class="deck" id="presentacion" aria-label="Portada del taller">
+  <article class="slide portada">
+    <div>
+      <p class="eb">MCP en directo · Madrid Innovation Lab · 27 nov 2026</p>
+      <h2>Tu IA toma el control de tu móvil (y de tu web)</h2>
+      <p>Andrés León</p>
+      <p class="nota">Escanea el código: la guía, los prompts y todo el material del taller.</p>
+      <p><code>noelserdna.github.io/taller-mcp-movil</code></p>
+      <p class="hero-ctl"><button type="button" class="presentar">▶ Ver como presentación</button><a href="#guia">Leer la guía ↓</a></p>
     </div>
-  </div>
-  <div class="slides" id="slides" tabindex="0">
-
-    <article class="slide" aria-label="1 de 10">
+    <figure class="qr-grande"><img src="qr.svg" alt="Código QR que abre la guía del taller: noelserdna.github.io/taller-mcp-movil"></figure>
+  </article>
+</section>
+<!-- Diapositivas de resumen: en la presentación abren la sección que indica data-sec -->
+<div id="resumenes" hidden>
+    <article class="slide" data-sec="inicio">
       <div>
         <p class="eb">MCP en directo · Madrid Innovation Lab · 27 nov 2026</p>
         <h2>Tu IA toma el control de tu móvil (y de tu web)</h2>
@@ -262,8 +267,7 @@ dl.glos dt:target+dd{background:var(--accent-soft);border-radius:6px;padding:.2r
       </div>
       <figure class="qr-grande"><img src="qr.svg" alt="Código QR que abre la guía del taller: noelserdna.github.io/taller-mcp-movil"></figure>
     </article>
-
-    <article class="slide" aria-label="2 de 10">
+    <article class="slide" data-sec="inicio">
       <div>
         <p class="grande">Controlar un móvil a distancia se podía hace quince años. Lo que no se podía era pedírselo.</p>
         <p class="nota">Antes: una persona en directo, la voz orden a orden o un guion escrito de antemano.</p>
@@ -271,8 +275,7 @@ dl.glos dt:target+dd{background:var(--accent-soft);border-radius:6px;padding:.2r
       </div>
       <figure><img src="img/portada.webp" width="1600" height="893" alt="Una mano hecha de luz verde, la IA, pulsa la pantalla de un móvil Android."></figure>
     </article>
-
-    <article class="slide" aria-label="3 de 10">
+    <article class="slide" data-sec="por-que">
       <div>
         <p class="eb">El protocolo</p>
         <h2><a class="def" href="#def-mcp">MCP</a>, el enchufe universal de la IA</h2>
@@ -284,8 +287,7 @@ dl.glos dt:target+dd{background:var(--accent-soft);border-radius:6px;padding:.2r
       </div>
       <figure><img src="img/conector.webp" width="1600" height="893" loading="lazy" alt="Un asistente conectado con el mismo enchufe a un móvil, una web, una cámara y las notificaciones."></figure>
     </article>
-
-    <article class="slide solo" aria-label="4 de 10">
+    <article class="slide solo" data-sec="formas">
       <div>
         <p class="eb">Dos formas de conectar el móvil</p>
         <div class="dos">
@@ -302,8 +304,7 @@ dl.glos dt:target+dd{background:var(--accent-soft);border-radius:6px;padding:.2r
         </div>
       </div>
     </article>
-
-    <article class="slide" aria-label="5 de 10">
+    <article class="slide" data-sec="parte-b">
       <div>
         <p class="eb">Cómo ve el móvil</p>
         <h2>La IA lee la pantalla, no la mira</h2>
@@ -313,8 +314,7 @@ dl.glos dt:target+dd{background:var(--accent-soft);border-radius:6px;padding:.2r
       </div>
       <figure><img src="img/accesibilidad.webp" width="1600" height="893" loading="lazy" alt="La pantalla de un móvil descompuesta en un árbol de elementos."></figure>
     </article>
-
-    <article class="slide" aria-label="6 de 10">
+    <article class="slide" data-sec="web">
       <div>
         <p class="eb">La demo · una frase, dos servidores</p>
         <p class="pide">Mira las notificaciones de mi móvil, haz una foto y publica un borrador en la web con ella.</p>
@@ -328,8 +328,7 @@ dl.glos dt:target+dd{background:var(--accent-soft);border-radius:6px;padding:.2r
       </div>
       <figure><img src="img/foto-a-la-web.webp" width="1600" height="893" loading="lazy" alt="Una foto sale del móvil y aterriza en un borrador de una web."></figure>
     </article>
-
-    <article class="slide solo" aria-label="7 de 10">
+    <article class="slide solo" data-sec="parte-b">
       <div>
         <p class="eb">En la sala</p>
         <h2>Por cable, para no depender de la Wi‑Fi</h2>
@@ -338,8 +337,7 @@ dl.glos dt:target+dd{background:var(--accent-soft);border-radius:6px;padding:.2r
         <p class="nota">Y WordPress, dentro de Docker, llega a la foto por <a class="def" href="#def-host-docker">host.docker.internal</a>.</p>
       </div>
     </article>
-
-    <article class="slide" aria-label="8 de 10">
+    <article class="slide" data-sec="juego">
       <div>
         <p class="eb">Ahora jugamos</p>
         <h2>Tú pones la X. La IA pone la O.</h2>
@@ -348,8 +346,7 @@ dl.glos dt:target+dd{background:var(--accent-soft);border-radius:6px;padding:.2r
       </div>
       <figure><img src="img/juego.webp" width="1600" height="893" loading="lazy" alt="Un tres en raya retro en un móvil: una mano humana pone la X y una mano de luz pone la O."></figure>
     </article>
-
-    <article class="slide" aria-label="9 de 10">
+    <article class="slide" data-sec="seguridad">
       <div>
         <p class="eb">Seguridad</p>
         <h2>Lo que lee la IA no son órdenes</h2>
@@ -362,8 +359,7 @@ dl.glos dt:target+dd{background:var(--accent-soft);border-radius:6px;padding:.2r
       </div>
       <figure><img src="img/inyeccion.webp" width="1600" height="893" loading="lazy" alt="Un caballo de Troya escondido entre las notificaciones de un móvil."></figure>
     </article>
-
-    <article class="slide" aria-label="10 de 10">
+    <article class="slide" data-sec="fin">
       <div>
         <p class="eb">Pruébalo en casa</p>
         <h2>Un prompt y la IA lo monta todo</h2>
@@ -372,9 +368,7 @@ dl.glos dt:target+dd{background:var(--accent-soft);border-radius:6px;padding:.2r
       </div>
       <figure class="qr-grande"><img src="qr.svg" alt="Código QR que abre esta guía: noelserdna.github.io/taller-mcp-movil"></figure>
     </article>
-
-  </div>
-</section>
+</div>
 
 <div class="wrap">
 <header class="top" id="guia">
@@ -382,7 +376,6 @@ dl.glos dt:target+dd{background:var(--accent-soft);border-radius:6px;padding:.2r
   <h1>Deja que Claude use tu móvil Android con MCP</h1>
   <p class="lead">Dos formas probadas de conectar un asistente de IA a un teléfono real: desde el ordenador con adb y con un servidor MCP dentro del propio móvil. Qué revisamos de cada una antes de recomendarla y cómo montarlas de cero.</p>
   <div class="meta"><span>Andrés León</span><span>Android 13 o superior</span><span>Unos 45 minutos</span><span>macOS y Windows</span><span>Revisado en noviembre de 2026</span></div>
-  <button type="button" class="presentar" data-desde="guia">▶ Ver la guía como presentación</button>
   <nav class="toc" aria-label="Índice">
     <b>En esta guía</b>
     <ol>
@@ -1179,7 +1172,7 @@ Cierra con una línea: «Todo apagado» si todo es ✅, o qué falta.</code></pr
       box.appendChild(b);
     };
     var recogerIds=function(orig,i){
-      if(orig.id)ids[orig.id]=i;
+      if(orig.id&&!(orig.id in ids))ids[orig.id]=i;
       if(orig.querySelectorAll)orig.querySelectorAll('[id]').forEach(function(e){if(!(e.id in ids))ids[e.id]=i;});
     };
     // Una diapositiva: {sec, nodos:[originales], titulo (h2 original o null), etiqueta}
@@ -1187,9 +1180,13 @@ Cierra con una línea: «Todo apagado» si todo es ✅, o qué falta.</code></pr
 
     var construir=function(){
       // 1. Las diapositivas de introducción, tal cual
-      document.querySelectorAll('#slides > .slide').forEach(function(s,i){
-        var d=nueva('Presentación','Presentación · '+(i+1)); d.intro=true; d.nodos.push(s);
+      var res={}, usadas={};
+      document.querySelectorAll('#resumenes > .slide').forEach(function(s){
+        var k=s.getAttribute('data-sec'); (res[k]=res[k]||[]).push(s);
+        s.querySelectorAll('img').forEach(function(im){usadas[im.getAttribute('src')]=1;});
       });
+      var poner=function(k,nombre){(res[k]||[]).forEach(function(s){var d=nueva(nombre,nombre);d.intro=true;d.nodos.push(s);if(!(k in ids))ids[k]=slides.length-1;});};
+      poner('inicio','Inicio');
       // 2. La guía
       var wrap=document.querySelector('.wrap'); if(!wrap)return;
       var sec='La guía', act=null, parte=0;
@@ -1202,8 +1199,9 @@ Cierra con una línea: «Todo apagado» si todo es ✅, o qué falta.</code></pr
       [].forEach.call(wrap.children,function(n){
         if(n.matches('header')){var d=nueva('La guía completa');d.nodos.push(n);d.cabecera=true;act=null;return;}
         if(n.matches('.pasos-bar'))return;
-        if(n.tagName==='H2'){sec=n.textContent.trim();parte=0;act=nueva(sec,sec);parte=1;act.nodos.push(n);return;}
-        if(n.tagName==='FOOTER'){sec='Créditos';parte=0;act=null;meter(n,peso(n),true);return;}
+        if(n.matches('figure.ilu')){var im0=n.querySelector('img');if(im0&&usadas[im0.getAttribute('src')])return;}
+        if(n.tagName==='H2'){sec=n.textContent.trim();parte=0;poner(n.id,sec);act=nueva(sec,sec);parte=1;act.nodos.push(n);return;}
+        if(n.tagName==='FOOTER'){poner('fin','Para terminar');sec='Créditos';parte=0;act=null;meter(n,peso(n),true);return;}
         if(n.matches('ol.steps')){
           var lis=n.children, tot=lis.length;
           [].forEach.call(lis,function(li,k){
