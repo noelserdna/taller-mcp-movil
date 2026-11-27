@@ -226,6 +226,11 @@ a.def{color:inherit;text-decoration:underline dotted var(--accent);text-decorati
 .slide .mas{display:inline-block;margin-top:.9rem;font:500 clamp(.72rem,1.05vw,.95rem) var(--f-mono)}
 .slide.practica .eb{display:inline-block;background:var(--accent);color:var(--bg);padding:.25em .8em;border-radius:999px}
 .slide .prompt-hueco{min-width:0}
+.slide .ejemplos{display:grid;gap:clamp(.6rem,1.4vw,1.1rem);min-width:0}
+.slide .ejemplos .cmd{margin:0}
+.slide .ejemplos pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;font-size:clamp(.85rem,1.45vw,1.3rem);line-height:1.45;padding:1em 5.2em 1em 1.1em}
+.slide .mini{margin:1rem 0 0}
+.slide .mini img{width:auto;max-width:100%;max-height:30vh}
 .slide .prompt-hueco .cmd{margin:0}
 .slide .prompt-hueco pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:60vh;overflow-y:auto;font-size:clamp(.62rem,1.02vw,.92rem);line-height:1.5;margin:0}
 .slide .prompt-hueco .resultado pre{font-size:clamp(.7rem,1.3vw,1.1rem);max-height:none;white-space:pre-wrap}
@@ -293,6 +298,20 @@ dl.glos dt:target+dd{background:var(--accent-soft);border-radius:6px;padding:.2r
     <figure><img src="img/portada.webp" width="1600" height="893" alt="Una mano de luz verde, la IA, pulsa la pantalla de un móvil."></figure>
   </article>
 
+  <article class="slide" data-t="Hasta ahora">
+    <div>
+      <p class="eb">Hasta ahora</p>
+      <h2>Alguien tenía que decidir cada paso</h2>
+      <ul>
+        <li>Una persona, en directo.</li>
+        <li>La voz, orden a orden.</li>
+        <li>Un guion escrito de antemano.</li>
+      </ul>
+      <p class="nota">Si la pantalla cambiaba, el guion se rompía.</p>
+    </div>
+    <figure><img src="img/antes.webp" width="1600" height="893" loading="lazy" alt="Tres formas antiguas de manejar un móvil: con el ratón, con la voz y con un guion escrito."></figure>
+  </article>
+
   <article class="slide" data-t="Qué es MCP">
     <div>
       <p class="eb">El protocolo</p>
@@ -307,27 +326,17 @@ dl.glos dt:target+dd{background:var(--accent-soft);border-radius:6px;padding:.2r
     <figure><img src="img/conector.webp" width="1600" height="893" alt="Un asistente conectado con el mismo enchufe a un móvil, una web y una cámara."></figure>
   </article>
 
-  <article class="slide solo" data-t="Para qué sirve">
+  <article class="slide" data-t="Para qué sirve">
     <div>
       <p class="eb">Para qué sirve</p>
       <h2>Tres cosas que no tenían solución cómoda</h2>
-      <div class="dos tres">
-        <article><h3>Apps sin API</h3><p class="nota">La IA las usa como las usarías tú.</p></article>
-        <article><h3>Probar tus apps</h3><p class="nota">Describes el recorrido en una frase.</p></article>
-        <article><h3>Lo que solo tiene el móvil</h3><p class="nota">Cámara, notificaciones, ubicación.</p></article>
-      </div>
+      <ul>
+        <li><b>Apps sin API:</b> la IA las usa como tú.</li>
+        <li><b>Probar tus apps</b> con una frase.</li>
+        <li><b>Lo que solo tiene el móvil:</b> cámara, avisos, ubicación.</li>
+      </ul>
     </div>
-  </article>
-
-  <article class="slide solo" data-t="Dos formas de conectar">
-    <div>
-      <p class="eb">Dos formas de conectar el móvil</p>
-      <div class="dos">
-        <article><h3>A · Desde el ordenador</h3><p class="nota">El ordenador da las órdenes por cable.</p></article>
-        <article><h3>B · Dentro del móvil</h3><p class="nota">El servidor es una app del teléfono. <b>La de hoy.</b></p></article>
-      </div>
-      <a class="mas" href="#formas">En la guía →</a>
-    </div>
+    <figure><img src="img/para-que.webp" width="1600" height="893" loading="lazy" alt="Un móvil rodeado de una cámara, una campana, un marcador de mapa, una carpeta y sus apps; la IA los recoge."></figure>
   </article>
 
   <article class="slide" data-t="Parte A">
@@ -421,7 +430,7 @@ dl.glos dt:target+dd{background:var(--accent-soft);border-radius:6px;padding:.2r
 
   <article class="slide practica" data-t="Práctica 1 · Móntalo todo" data-prompt="todo el taller">
     <div>
-      <p class="eb">Práctica 1 de 7</p>
+      <p class="eb">Práctica 1 de 9</p>
       <h2>Móntalo todo con un prompt</h2>
       <ul>
         <li><b>Antes:</b> instala Claude Code y abre <code>claude</code> en una carpeta vacía.</li>
@@ -435,7 +444,7 @@ dl.glos dt:target+dd{background:var(--accent-soft);border-radius:6px;padding:.2r
 
   <article class="slide practica" data-t="Práctica 2 · Todo en verde" data-copia=".wrap .resultado">
     <div>
-      <p class="eb">Práctica 2 de 7</p>
+      <p class="eb">Práctica 2 de 9</p>
       <h2>Espera a verlo todo en verde</h2>
       <ul>
         <li>✅ está bien.</li>
@@ -447,26 +456,40 @@ dl.glos dt:target+dd{background:var(--accent-soft);border-radius:6px;padding:.2r
     <div class="prompt-hueco"></div>
   </article>
 
-  <article class="slide" data-t="Por partes">
-    <div>
-      <p class="eb">Si prefieres ir por partes</p>
-      <h2>Cada pieza tiene su prompt</h2>
-      <ul>
-        <li><a href="#windows">Preparar Windows</a></li>
-        <li><a href="#parte-a">Parte A: desde el ordenador</a></li>
-        <li><a href="#parte-b">Parte B: dentro del móvil</a></li>
-        <li><a href="#web">El WordPress de la demo</a></li>
-      </ul>
-    </div>
-    <figure><img src="img/windows.webp" width="1600" height="893" loading="lazy" alt="Un portátil con una terminal recibe paquetes de software; al lado, un móvil conectado."></figure>
-  </article>
-
   <article class="slide solo" data-t="Por cable">
     <div>
       <p class="eb">En una sala</p>
       <h2>Por cable, para no depender de la Wi‑Fi</h2>
       <p>Las redes de eventos aíslan los dispositivos. El cable no.</p>
       <p class="pide"><a class="def" href="#def-forward">adb forward</a> → el móvil aparece como <code>localhost</code></p>
+    </div>
+  </article>
+
+  <article class="slide practica" data-t="Práctica 3 · Que mire">
+    <div>
+      <p class="eb">Práctica 3 de 9</p>
+      <h2>Empieza por que mire</h2>
+      <p class="nota">Solo lee. No toca nada.</p>
+      <figure class="mini"><img src="img/pedir.webp" width="1600" height="893" loading="lazy" alt="Una persona le pide algo a la IA, que mira con una lupa las notificaciones de un móvil."></figure>
+    </div>
+    <div class="ejemplos">
+      <div class="cmd ia"><pre><code>Lee mis notificaciones y dime cuáles piden que haga algo. No abras ninguna.</code></pre></div>
+      <div class="cmd ia"><pre><code>¿Qué hay ahora mismo en la pantalla de mi móvil?</code></pre></div>
+      <div class="cmd ia"><pre><code>¿Qué apps tengo instaladas? Agrúpalas por tipo.</code></pre></div>
+    </div>
+  </article>
+
+  <article class="slide practica" data-t="Práctica 4 · Que actúe">
+    <div>
+      <p class="eb">Práctica 4 de 9</p>
+      <h2>Ahora, que actúe</h2>
+      <p class="nota">Con el móvil desbloqueado y a la vista.</p>
+      <figure class="mini"><img src="img/actuar.webp" width="1600" height="893" loading="lazy" alt="Una mano de luz pulsa un móvil; alrededor, un temporizador, una cámara y una búsqueda."></figure>
+    </div>
+    <div class="ejemplos">
+      <div class="cmd ia"><pre><code>Abre YouTube en el móvil y busca «mcp».</code></pre></div>
+      <div class="cmd ia"><pre><code>Abre el Reloj y pon un temporizador de 5 minutos.</code></pre></div>
+      <div class="cmd ia"><pre><code>Abre la app Android Remote Control MCP y haz una foto con la cámara trasera. Dime qué se ve.</code></pre></div>
     </div>
   </article>
 
@@ -484,9 +507,9 @@ dl.glos dt:target+dd{background:var(--accent-soft);border-radius:6px;padding:.2r
     <figure><img src="img/foto-a-la-web.webp" width="1600" height="893" loading="lazy" alt="Una foto sale del móvil y aterriza en un borrador de una web."></figure>
   </article>
 
-  <article class="slide practica" data-t="Práctica 3 · La demo" data-prompt="la demo">
+  <article class="slide practica" data-t="Práctica 5 · La demo" data-prompt="la demo">
     <div>
-      <p class="eb">Práctica 3 de 7</p>
+      <p class="eb">Práctica 5 de 9</p>
       <h2>Pídele la demo</h2>
       <ul>
         <li><b>Antes:</b> móvil desbloqueado y en un soporte.</li>
@@ -520,9 +543,9 @@ dl.glos dt:target+dd{background:var(--accent-soft);border-radius:6px;padding:.2r
     <figure><img src="img/juego.webp" width="1600" height="893" loading="lazy" alt="Un tres en raya retro: una mano humana pone la X y una mano de luz pone la O."></figure>
   </article>
 
-  <article class="slide practica" data-t="Práctica 4 · El juego" data-prompt="el juego">
+  <article class="slide practica" data-t="Práctica 6 · El juego" data-prompt="el juego">
     <div>
-      <p class="eb">Práctica 4 de 7</p>
+      <p class="eb">Práctica 6 de 9</p>
       <h2>Juega contra la IA</h2>
       <ul>
         <li><b>La IA:</b> abre el juego y pone la O.</li>
@@ -572,9 +595,9 @@ dl.glos dt:target+dd{background:var(--accent-soft);border-radius:6px;padding:.2r
     </div>
   </article>
 
-  <article class="slide practica" data-t="Práctica 5 · Seguridad" data-prompt="revisión de seguridad">
+  <article class="slide practica" data-t="Práctica 7 · Seguridad" data-prompt="revisión de seguridad">
     <div>
-      <p class="eb">Práctica 5 de 7</p>
+      <p class="eb">Práctica 7 de 9</p>
       <h2>Que la IA revise tu montaje</h2>
       <ul>
         <li><b>La IA:</b> comprueba token, shell, red y permisos.</li>
@@ -598,9 +621,9 @@ dl.glos dt:target+dd{background:var(--accent-soft);border-radius:6px;padding:.2r
     <figure><img src="img/problemas.webp" width="1600" height="893" loading="lazy" alt="Un móvil sobre un banco de trabajo junto a una caja de herramientas."></figure>
   </article>
 
-  <article class="slide practica" data-t="Práctica 6 · Diagnóstico" data-prompt="diagnóstico">
+  <article class="slide practica" data-t="Práctica 8 · Diagnóstico" data-prompt="diagnóstico">
     <div>
-      <p class="eb">Práctica 6 de 7</p>
+      <p class="eb">Práctica 8 de 9</p>
       <h2>Que la IA lo diagnostique</h2>
       <ul>
         <li><b>La IA:</b> mira sin cambiar nada y propone el arreglo.</li>
@@ -624,9 +647,9 @@ dl.glos dt:target+dd{background:var(--accent-soft);border-radius:6px;padding:.2r
     <figure><img src="img/iphone.webp" width="1600" height="893" loading="lazy" alt="Un teléfono dentro de una campana de cristal; la luz de la IA no la atraviesa."></figure>
   </article>
 
-  <article class="slide practica" data-t="Práctica 7 · Al terminar" data-prompt="al terminar">
+  <article class="slide practica" data-t="Práctica 9 · Al terminar" data-prompt="al terminar">
     <div>
-      <p class="eb">Práctica 7 de 7</p>
+      <p class="eb">Práctica 9 de 9</p>
       <h2>Al terminar, apágalo</h2>
       <ul>
         <li><b>La IA:</b> para WordPress y el servidor del móvil.</li>
@@ -634,16 +657,6 @@ dl.glos dt:target+dd{background:var(--accent-soft);border-radius:6px;padding:.2r
       </ul>
     </div>
     <div class="prompt-hueco"></div>
-  </article>
-
-  <article class="slide" data-t="Glosario">
-    <div>
-      <p class="eb">Glosario</p>
-      <h2>Las palabras raras, explicadas</h2>
-      <p>adb, token, Accesibilidad, túnel…</p>
-      <a class="mas" href="#conceptos">Ver el glosario →</a>
-    </div>
-    <figure><img src="img/glosario.webp" width="1600" height="893" loading="lazy" alt="Un libro abierto del que salen iconos: una llave, un cable, un escudo y una terminal."></figure>
   </article>
 
   <article class="slide" data-t="Cierre">
@@ -1470,6 +1483,7 @@ Cierra con una línea: «Todo apagado» si todo es ✅, o qué falta.</code></pr
         var c=s.cloneNode(true);
         c.querySelectorAll('img[loading]').forEach(function(im){im.removeAttribute('loading');});
         c.querySelectorAll('a[href^="http"]').forEach(function(a){a.target='_blank';a.rel='noopener';});
+        c.querySelectorAll('.cmd').forEach(boton);
         var h=c.querySelector('.prompt-hueco'), lab=s.getAttribute('data-prompt'), cp=s.getAttribute('data-copia');
         if(h&&lab){
           var os=[].filter.call(etiquetas,function(o){return o.textContent.split(' · ').slice(1).join(' · ')===lab;})[0];
