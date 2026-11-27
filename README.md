@@ -13,6 +13,30 @@ La demo del taller cabe en una frase:
 
 > Mira las notificaciones de mi móvil, haz una foto y publica un borrador en la web con ella.
 
+## Atajo: que la IA lo monte todo
+
+Instala [Claude Code](https://claude.com/claude-code), abre una terminal en una carpeta vacía,
+escribe `claude` y pega este prompt. Hará todos los pasos y solo te parará para lo que exige tus
+manos (aceptar avisos en el móvil, conceder la Accesibilidad, reiniciar Claude Code).
+
+```text
+Quiero montar el taller «MCP en directo» en este ordenador para controlar mi móvil Android con MCP.
+
+1. Clona https://github.com/noelserdna/taller-mcp-movil en esta carpeta y lee su CLAUDE.md y su README.md antes de nada.
+2. Mira qué sistema tengo y qué falta de esto: git, adb (platform-tools), scrcpy y Docker. Instala lo que falte con el gestor de paquetes de mi sistema (winget en Windows, Homebrew en macOS). Si hace falta permiso de administrador, reiniciar o abrir Docker Desktop, avísame y espera.
+3. Cuando Docker esté en marcha, ejecuta bash 1-wordpress.sh.
+4. Pídeme que conecte el móvil por USB, lo desbloquee y acepte la depuración USB. Comprueba con adb devices.
+5. Si la app Android Remote Control MCP (com.danielealbano.androidremotecontrolmcp) no está instalada, descarga el APK «-gms-release» de la última versión en https://github.com/danielealbano/android-remote-control-mcp/releases e instálalo con adb install. Después explícame paso a paso cómo conceder la Accesibilidad en mi móvil y espera a que te lo confirme.
+6. Ejecuta bash 2-movil.sh y luego bash 3-comprobar.sh. Arregla lo que falle.
+7. Dime cuándo tengo que cerrar y abrir Claude Code para que cargue los servidores MCP.
+
+No muestres en pantalla ni copies a ningún documento los tokens ni las contraseñas.
+```
+
+La [guía](https://noelserdna.github.io/taller-mcp-movil/) tiene un prompt así en cada sección: preparar
+Windows, la parte A, la parte B, el WordPress, el juego, el diagnóstico, la revisión de seguridad y
+el apagado final.
+
 ## Qué hay aquí
 
 | Ruta | Para qué |
