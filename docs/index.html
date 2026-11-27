@@ -525,7 +525,7 @@ Cierra con una línea: «Todo en verde» si todo es ✅, o qué falta.</code></p
 <p>Si prefieres entender cada pieza, sigue los pasos de las secciones siguientes; cada una tiene también su propio prompt.</p>
 
 <h2 id="windows">Si usas Windows</h2>
-<p>Montamos el taller en un Mac y el 27 de noviembre de 2026 lo repetimos de cero en un portátil con Windows 10: la parte B, la demo con WordPress, el juego y la proyección de la pantalla funcionaron. La parte A (mobile-mcp) no la probamos en Windows. Estas son las diferencias que encontramos.</p>
+<p>Montamos el taller en un Mac y el 27 de noviembre de 2026 lo repetimos de cero en un portátil con Windows 10: las dos partes, la demo con WordPress y el juego funcionaron. Estas son las diferencias que encontramos.</p>
 <div class="cmd ia"><div class="os">Prompt para Claude Code · preparar Windows</div><pre><code>Antes de hacer nada, comprueba qué está ya hecho y no lo repitas. Estoy en Windows. Comprueba si tengo Git, adb (Google.PlatformTools) y Docker Desktop (Docker.DockerDesktop), e instala con winget lo que falte. Si Docker Desktop pide permisos de administrador o reiniciar, avísame y espera; después ábrelo y espera a que el motor esté en marcha. Recuerda que esta terminal no verá el PATH nuevo: usa las rutas completas mientras tanto y dime si tengo que reiniciar Claude Code. Para los comandos de adb con rutas usa Git Bash con MSYS_NO_PATHCONV=1.
 
 Al terminar (o si ya estaba todo hecho), responde solo con esta lista de comprobación, una línea por punto: ✅ si está bien, ❌ si falla (y cómo lo arreglas) o ✋ si me toca a mí:
@@ -559,10 +559,11 @@ winget install Docker.DockerDesktop</code></pre></div>
     <p>Nuestro Redmi lo reconoció Windows sin instalar nada: en el Administrador de dispositivos aparece como «Android Composite ADB Interface». Si <code>adb devices</code> sale vacío, prueba otro cable u otro puerto y elige «Transferencia de archivos» en el aviso USB del móvil. Si sigue sin aparecer, instala el <a href="https://developer.android.com/studio/run/win-usb">controlador USB de Google</a> o el del fabricante (este caso no nos pasó).</p>
   </div></li>
   <li><div>
-    <h3>mobile-mcp necesita <code>cmd /c</code></h3>
-    <p>En Windows, Claude Code no puede lanzar <code>npx</code> directamente: hay que envolverlo con <code>cmd /c</code>. El comando de la parte A queda así:</p>
-    <div class="cmd"><div class="os">Windows</div><pre><code>claude mcp add mobile -e MOBILEMCP_DISABLE_TELEMETRY=1 -- cmd /c npx -y @mobilenext/mobile-mcp@1.0.20</code></pre></div>
-    <p>Así lo indica la documentación de Claude Code. No lo probamos en el taller.</p>
+    <h3>mobile-mcp: el mismo comando, y cuidado con <code>cmd /c</code></h3>
+    <p>El comando de la parte A funciona en Windows tal cual, con <code>npx</code> a secas. Lo comprobamos con mobile-mcp 1.0.20: arranca en unos 15 segundos la primera vez, ve el móvil, abre apps, lee la pantalla y hace capturas.</p>
+    <div class="cmd"><div class="os">Windows · Git Bash o PowerShell</div><pre><code>claude mcp add mobile -e MOBILEMCP_DISABLE_TELEMETRY=1 -- npx -y @mobilenext/mobile-mcp@1.0.20
+claude mcp list</code></pre></div>
+    <p>En la lista, <code>mobile</code> debe salir como <b>Connected</b>. Algunas guías recomiendan envolver <code>npx</code> con <code>cmd /c</code>. Si lo haces en Git Bash, este convierte <code>/c</code> en <code>C:/</code>, el comando queda roto y sale «Failed to connect». Si quieres usar <code>cmd /c</code>, hazlo desde PowerShell o pon <code>MSYS_NO_PATHCONV=1</code> delante.</p>
   </div></li>
   <li><div>
     <h3>Ojo con <code>curl</code></h3>
@@ -574,7 +575,7 @@ winget install Docker.DockerDesktop</code></pre></div>
 <div class="cmd ia"><div class="os">Prompt para Claude Code · parte A</div><pre><code>Antes de hacer nada, comprueba qué está ya hecho y no lo repitas. Monta mobile-mcp para controlar mi Android desde este ordenador:
 1. Instala adb (platform-tools) con el gestor de paquetes de mi sistema si no lo tengo.
 2. Ejecuta adb devices. Si el móvil no aparece o sale «unauthorized», dime exactamente qué tengo que activar o aceptar en el teléfono (Opciones de desarrollador, Depuración USB y, si es un Xiaomi, «Depuración USB (ajustes de seguridad)») y espera.
-3. Registra el servidor en Claude Code con el nombre mobile, la versión fijada @mobilenext/mobile-mcp@1.0.20 y la telemetría desactivada (MOBILEMCP_DISABLE_TELEMETRY=1). En Windows, envuelve npx con cmd /c.
+3. Registra el servidor en Claude Code con el nombre mobile, la versión fijada @mobilenext/mobile-mcp@1.0.20 y la telemetría desactivada (MOBILEMCP_DISABLE_TELEMETRY=1). En Windows, usa npx tal cual: no lo envuelvas con cmd /c desde Git Bash, porque convierte /c en C:/ y el servidor no arranca. Comprueba con claude mcp list que sale «Connected».
 4. Dime cuándo reiniciar Claude Code.
 
 Al terminar (o si ya estaba todo hecho), responde solo con esta lista de comprobación, una línea por punto: ✅ si está bien, ❌ si falla (y cómo lo arreglas) o ✋ si me toca a mí:
@@ -582,6 +583,7 @@ Al terminar (o si ya estaba todo hecho), responde solo con esta lista de comprob
 - Móvil en estado «device» en adb devices
 - Servidor MCP mobile registrado con la versión 1.0.20
 - Telemetría de mobile-mcp desactivada
+- mobile sale como «Connected» en claude mcp list
 - Claude Code reiniciado con mobile cargado
 Cierra con una línea: «Todo en verde» si todo es ✅, o qué falta.</code></pre></div>
 <p class="tu"><b>Lo que harás tú:</b> activar las opciones de desarrollador en el móvil, aceptar la depuración USB y reiniciar Claude Code.</p>
@@ -642,7 +644,7 @@ Cierra con una línea: «Todo en verde» si todo es ✅, o qué falta.</code></p
 
 <h2 id="parte-b">Parte B: el servidor dentro del móvil</h2>
 <p>Ahora el servidor MCP es una app del propio teléfono. El asistente se conecta a ella por HTTP; adb deja de hacer falta.</p>
-<div class="note risk"><b>No mezcles las dos partes</b>mobile-mcp deja en el teléfono un proceso auxiliar que sigue vivo media hora. Mientras existe, Android suspende todos los servicios de Accesibilidad y la app de esta parte no funciona. Antes de empezar, ciérralo: <code>adb shell pkill -f mobilecli</code>.</div>
+<div class="note risk"><b>No mezcles las dos partes</b>mobile-mcp deja en el teléfono un proceso auxiliar que sigue vivo media hora. Mientras existe, Android suspende todos los servicios de Accesibilidad y la app de esta parte no funciona. Antes de empezar, ciérralo: <code>adb shell pkill -f mobilecli</code>. Lo comprobamos en Windows: bastó una prueba con mobile-mcp para que la app de esta parte perdiera la Accesibilidad hasta cerrarlo y volver a activarla.</div>
 <div class="cmd ia"><div class="os">Prompt para Claude Code · parte B, por cable</div><pre><code>Antes de hacer nada, comprueba qué está ya hecho y no lo repitas. Configura Android Remote Control MCP en mi móvil, que está conectado por USB con adb:
 1. Si hay un proceso mobilecli vivo en el móvil, ciérralo.
 2. Comprueba si está instalada la app com.danielealbano.androidremotecontrolmcp. Si no, descarga el APK «-gms-release» de la última versión en https://github.com/danielealbano/android-remote-control-mcp/releases e instálalo con adb install.
@@ -874,6 +876,7 @@ Cierra con una línea: «Todo en verde» si todo es ✅, o qué falta.</code></p
     <tr><td>«App abierta», pero no se abre</td><td>Xiaomi bloquea que una app se abra sola desde segundo plano</td><td>Ajustes → Apps → la app → Otros permisos → «Mostrar ventanas emergentes en segundo plano».</td></tr>
     <tr><td>El servidor deja de responder a los minutos</td><td>El ahorro de batería cierra la app</td><td>Batería «Sin restricciones» e «Inicio automático» para la app.</td></tr>
     <tr><td>Deja de conectar tras cambiar de Wi‑Fi</td><td>La IP del móvil ha cambiado</td><td>Actualiza la URL del servidor, o usa una VPN con IP fija.</td></tr>
+    <tr><td>mobile-mcp: «Failed to connect» y el comando registrado empieza por <code>cmd C:/</code> (Git Bash)</td><td>Git Bash convirtió el <code>/c</code> de <code>cmd /c</code> en una ruta</td><td>Regístralo con <code>npx</code> a secas, o con <code>MSYS_NO_PATHCONV=1</code> delante.</td></tr>
     <tr><td><code>adb</code> no se reconoce justo después de instalarlo (Windows)</td><td>La terminal se abrió antes de instalar y no ve el PATH nuevo</td><td>Cierra y abre la terminal y Claude Code.</td></tr>
     <tr><td>Un comando de adb con una ruta hace cosas raras (Git Bash)</td><td>Git Bash convierte <code>/sdcard</code> en una ruta de Windows</td><td>Ponle delante <code>MSYS_NO_PATHCONV=1</code>.</td></tr>
     <tr><td><code>curl -o /dev/null</code> falla con el código 23 (Git Bash)</td><td>Con <code>MSYS_NO_PATHCONV=1</code>, el curl de Windows recibe <code>/dev/null</code> tal cual y no puede escribir ahí</td><td>Descarta la salida con una redirección: <code>curl … &gt; /dev/null</code>.</td></tr>
