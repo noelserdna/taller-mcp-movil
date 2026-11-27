@@ -223,6 +223,22 @@ ol.steps.carrusel>li::before{font-size:1rem}
 .slide .nota{font-size:clamp(.85rem,1.2vw,1.05rem);color:var(--muted)}
 a.def{color:inherit;text-decoration:underline dotted var(--accent);text-decoration-thickness:2px;text-underline-offset:3px}
 .deck>.slide{border:1px solid var(--line);border-radius:16px;background:var(--surface);aspect-ratio:auto;padding-block:clamp(1.5rem,4vw,3rem)}
+.slide .mas{display:inline-block;margin-top:.9rem;font:500 clamp(.72rem,1.05vw,.95rem) var(--f-mono)}
+.slide.practica .eb{display:inline-block;background:var(--accent);color:var(--bg);padding:.25em .8em;border-radius:999px}
+.slide .prompt-hueco{min-width:0}
+.slide .prompt-hueco .cmd{margin:0}
+.slide .prompt-hueco pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:60vh;overflow-y:auto;font-size:clamp(.62rem,1.02vw,.92rem);line-height:1.5;margin:0}
+.slide .prompt-hueco .resultado pre{font-size:clamp(.7rem,1.3vw,1.1rem);max-height:none;white-space:pre-wrap}
+.slide.solo .dos{gap:clamp(.8rem,2vw,1.6rem);margin-top:1rem}
+.slide.solo .dos article{padding:clamp(1rem,2.6vw,2.2rem)}
+.slide.solo .dos h3{font-size:clamp(1.15rem,2.3vw,2rem);margin-bottom:.5em}
+.slide.solo .dos p{font-size:clamp(.95rem,1.6vw,1.4rem)}
+.slide.solo h2{font-size:clamp(1.7rem,4vw,3.4rem)}
+.slide .dos.tres{grid-template-columns:repeat(3,minmax(0,1fr))}
+.slide .dos.cuatro{grid-template-columns:repeat(4,minmax(0,1fr))}
+.ps-intro .ps-in{overflow-y:auto}
+.ps-intro .ps-in>.slide{height:auto;min-height:100%;margin:0}
+@media (max-width:760px){.slide .dos.tres,.slide .dos.cuatro{grid-template-columns:minmax(0,1fr)}}
 .hero-ctl{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;margin-top:1.2rem}
 .hero-ctl a{font:500 .85rem var(--f-mono)}
 .deck:fullscreen{background:var(--bg);margin:0;max-width:none;display:flex;flex-direction:column;padding:0}
@@ -255,119 +271,391 @@ dl.glos dt:target+dd{background:var(--accent-soft);border-radius:6px;padding:.2r
     <figure class="qr-grande"><img src="qr.svg" alt="Código QR que abre la guía del taller: noelserdna.github.io/taller-mcp-movil"></figure>
   </article>
 </section>
-<!-- Diapositivas de resumen: en la presentación abren la sección que indica data-sec -->
+<!-- Diapositivas de la presentación: conceptos y prácticas. Solo se ven en «Ver como presentación». -->
 <div id="resumenes" hidden>
-    <article class="slide" data-sec="inicio">
-      <div>
-        <p class="eb">MCP en directo · Madrid Innovation Lab · 27 nov 2026</p>
-        <h2>Tu IA toma el control de tu móvil (y de tu web)</h2>
-        <p>Andrés León</p>
-        <p class="nota">Escanea el código: la guía, los prompts y todo el material del taller.</p>
-        <p><code>noelserdna.github.io/taller-mcp-movil</code></p>
+
+  <article class="slide" data-t="Portada">
+    <div>
+      <p class="eb">MCP en directo · Madrid Innovation Lab · 27 nov 2026</p>
+      <h2>Tu IA toma el control de tu móvil (y de tu web)</h2>
+      <p>Andrés León</p>
+      <p class="nota">Escanea el código: la guía, los prompts y todo el material.</p>
+      <p><code>noelserdna.github.io/taller-mcp-movil</code></p>
+    </div>
+    <figure class="qr-grande"><img src="qr.svg" alt="Código QR que abre la guía del taller"></figure>
+  </article>
+
+  <article class="slide" data-t="La idea">
+    <div>
+      <p class="grande">Controlar un móvil a distancia se podía hace quince años. Lo que no se podía era pedírselo.</p>
+      <p>Le dices un objetivo y <b>la IA decide el siguiente toque</b>.</p>
+    </div>
+    <figure><img src="img/portada.webp" width="1600" height="893" alt="Una mano de luz verde, la IA, pulsa la pantalla de un móvil."></figure>
+  </article>
+
+  <article class="slide" data-t="Qué es MCP">
+    <div>
+      <p class="eb">El protocolo</p>
+      <h2><a class="def" href="#def-mcp">MCP</a> es el enchufe universal de la IA</h2>
+      <ul>
+        <li><b>Cliente:</b> donde hablas con la IA.</li>
+        <li><b>Servidor:</b> ofrece herramientas.</li>
+        <li>La IA <b>elige</b> cuál usar.</li>
+      </ul>
+      <a class="mas" href="#por-que">En la guía →</a>
+    </div>
+    <figure><img src="img/conector.webp" width="1600" height="893" alt="Un asistente conectado con el mismo enchufe a un móvil, una web y una cámara."></figure>
+  </article>
+
+  <article class="slide solo" data-t="Para qué sirve">
+    <div>
+      <p class="eb">Para qué sirve</p>
+      <h2>Tres cosas que no tenían solución cómoda</h2>
+      <div class="dos tres">
+        <article><h3>Apps sin API</h3><p class="nota">La IA las usa como las usarías tú.</p></article>
+        <article><h3>Probar tus apps</h3><p class="nota">Describes el recorrido en una frase.</p></article>
+        <article><h3>Lo que solo tiene el móvil</h3><p class="nota">Cámara, notificaciones, ubicación.</p></article>
       </div>
-      <figure class="qr-grande"><img src="qr.svg" alt="Código QR que abre la guía del taller: noelserdna.github.io/taller-mcp-movil"></figure>
-    </article>
-    <article class="slide" data-sec="inicio">
-      <div>
-        <p class="grande">Controlar un móvil a distancia se podía hace quince años. Lo que no se podía era pedírselo.</p>
-        <p class="nota">Antes: una persona en directo, la voz orden a orden o un guion escrito de antemano.</p>
-        <p>Ahora le dices un objetivo con palabras normales y <b>la IA decide el siguiente toque</b>.</p>
+    </div>
+  </article>
+
+  <article class="slide solo" data-t="Dos formas de conectar">
+    <div>
+      <p class="eb">Dos formas de conectar el móvil</p>
+      <div class="dos">
+        <article><h3>A · Desde el ordenador</h3><p class="nota">El ordenador da las órdenes por cable.</p></article>
+        <article><h3>B · Dentro del móvil</h3><p class="nota">El servidor es una app del teléfono. <b>La de hoy.</b></p></article>
       </div>
-      <figure><img src="img/portada.webp" width="1600" height="893" alt="Una mano hecha de luz verde, la IA, pulsa la pantalla de un móvil Android."></figure>
-    </article>
-    <article class="slide" data-sec="por-que">
-      <div>
-        <p class="eb">El protocolo</p>
-        <h2><a class="def" href="#def-mcp">MCP</a>, el enchufe universal de la IA</h2>
-        <ul>
-          <li><b>Cliente:</b> donde hablas con la IA. Hoy, Claude Code.</li>
-          <li><b><a class="def" href="#def-servidor">Servidor</a>:</b> ofrece herramientas. Leer la pantalla, tocar, hacer una foto.</li>
-          <li>La IA <b>elige</b> qué herramienta usar según lo que le pides.</li>
-        </ul>
+      <a class="mas" href="#formas">En la guía →</a>
+    </div>
+  </article>
+
+  <article class="slide" data-t="Parte A">
+    <div>
+      <p class="eb">Parte A</p>
+      <h2>El ordenador maneja el móvil</h2>
+      <ul>
+        <li>mobile-mcp corre en tu ordenador.</li>
+        <li>Habla con el móvil por <a class="def" href="#def-adb">adb</a>.</li>
+        <li>Rápido de montar. Vale para móviles antiguos.</li>
+      </ul>
+      <a class="mas" href="#parte-a">En la guía →</a>
+    </div>
+    <figure><img src="img/parte-a.webp" width="1600" height="893" loading="lazy" alt="Un portátil envía pulsos de luz por un cable USB hasta un móvil."></figure>
+  </article>
+
+  <article class="slide" data-t="Parte B">
+    <div>
+      <p class="eb">Parte B</p>
+      <h2>El servidor vive dentro del móvil</h2>
+      <ul>
+        <li>Una app de Android con el <a class="def" href="#def-servidor">servidor MCP</a>.</li>
+        <li>Cámara, notificaciones y archivos.</li>
+        <li>Sin ordenador al lado.</li>
+      </ul>
+      <a class="mas" href="#parte-b">En la guía →</a>
+    </div>
+    <figure><img src="img/parte-b.webp" width="1600" height="893" loading="lazy" alt="Un móvil visto por dentro, con un pequeño servidor en su interior."></figure>
+  </article>
+
+  <article class="slide" data-t="Cómo ve la pantalla">
+    <div>
+      <p class="eb">Cómo ve el móvil</p>
+      <h2>La IA lee la pantalla, no la mira</h2>
+      <p class="pide">Casilla 5, centro: ocupada por X</p>
+      <p class="nota">Gracias al <a class="def" href="#def-accesibilidad">servicio de Accesibilidad</a>. Una web accesible es una web que una IA puede usar.</p>
+    </div>
+    <figure><img src="img/accesibilidad.webp" width="1600" height="893" loading="lazy" alt="La pantalla de un móvil descompuesta en un árbol de elementos."></figure>
+  </article>
+
+  <article class="slide" data-t="Antes de fiarte">
+    <div>
+      <p class="eb">Antes de dar el control</p>
+      <h2>Lee el código</h2>
+      <ul>
+        <li>¿Qué datos salen del móvil?</li>
+        <li>¿Cómo se entra?</li>
+        <li>¿Qué viene activado de fábrica?</li>
+      </ul>
+      <a class="mas" href="#elegidas">Lo que encontramos →</a>
+    </div>
+    <figure><img src="img/revision.webp" width="1600" height="893" loading="lazy" alt="Una lupa sobre líneas de código muestra un escudo con una marca de verificación."></figure>
+  </article>
+
+  <article class="slide" data-t="El token">
+    <div>
+      <p class="eb">La única barrera</p>
+      <h2>El <a class="def" href="#def-token">token</a> es la llave</h2>
+      <ul>
+        <li>Quien lo tiene, entra.</li>
+        <li>No se enseña ni se sube a ningún sitio.</li>
+        <li>Sin token, el servidor lo rechaza todo.</li>
+      </ul>
+    </div>
+    <figure><img src="img/token.webp" width="1600" height="893" loading="lazy" alt="Una llave de luz verde viaja de un portátil a la cerradura de un móvil."></figure>
+  </article>
+
+  <article class="slide" data-t="Qué necesitas">
+    <div>
+      <p class="eb">Qué necesitas</p>
+      <h2>Un móvil, un ordenador y un cable</h2>
+      <ul>
+        <li>Android 13 o superior.</li>
+        <li>Claude Code.</li>
+        <li>Mejor un móvil secundario.</li>
+      </ul>
+      <a class="mas" href="#requisitos">En la guía →</a>
+    </div>
+    <figure><img src="img/requisitos.webp" width="1600" height="893" loading="lazy" alt="Un portátil, un cable USB y un móvil sobre una mesa."></figure>
+  </article>
+
+  <article class="slide" data-t="El atajo">
+    <div>
+      <p class="eb">Manos a la obra</p>
+      <h2>No lo montas tú. Lo monta la IA.</h2>
+      <p>Tú pegas un prompt. Ella instala, configura y comprueba.</p>
+      <p class="nota">Solo te para cuando hace falta tu mano en el móvil.</p>
+    </div>
+    <figure><img src="img/atajo.webp" width="1600" height="893" loading="lazy" alt="Una IA trabaja con un portátil y un móvil junto a una lista con marcas verdes; una persona descansa al fondo."></figure>
+  </article>
+
+  <article class="slide practica" data-t="Práctica 1 · Móntalo todo" data-prompt="todo el taller">
+    <div>
+      <p class="eb">Práctica 1 de 7</p>
+      <h2>Móntalo todo con un prompt</h2>
+      <ul>
+        <li><b>Antes:</b> instala Claude Code y abre <code>claude</code> en una carpeta vacía.</li>
+        <li><b>La IA:</b> instala, levanta WordPress y configura el móvil.</li>
+        <li><b>Tú:</b> aceptas la depuración USB y concedes la Accesibilidad.</li>
+      </ul>
+      <a class="mas" href="#atajo">Paso a paso en la guía →</a>
+    </div>
+    <div class="prompt-hueco"></div>
+  </article>
+
+  <article class="slide practica" data-t="Práctica 2 · Todo en verde" data-copia=".wrap .resultado">
+    <div>
+      <p class="eb">Práctica 2 de 7</p>
+      <h2>Espera a verlo todo en verde</h2>
+      <ul>
+        <li>✅ está bien.</li>
+        <li>❌ falla, y te dice cómo lo arregla.</li>
+        <li>✋ te toca a ti.</li>
+      </ul>
+      <p class="nota">Después, cierra y abre Claude Code.</p>
+    </div>
+    <div class="prompt-hueco"></div>
+  </article>
+
+  <article class="slide" data-t="Por partes">
+    <div>
+      <p class="eb">Si prefieres ir por partes</p>
+      <h2>Cada pieza tiene su prompt</h2>
+      <ul>
+        <li><a href="#windows">Preparar Windows</a></li>
+        <li><a href="#parte-a">Parte A: desde el ordenador</a></li>
+        <li><a href="#parte-b">Parte B: dentro del móvil</a></li>
+        <li><a href="#web">El WordPress de la demo</a></li>
+      </ul>
+    </div>
+    <figure><img src="img/windows.webp" width="1600" height="893" loading="lazy" alt="Un portátil con una terminal recibe paquetes de software; al lado, un móvil conectado."></figure>
+  </article>
+
+  <article class="slide solo" data-t="Por cable">
+    <div>
+      <p class="eb">En una sala</p>
+      <h2>Por cable, para no depender de la Wi‑Fi</h2>
+      <p>Las redes de eventos aíslan los dispositivos. El cable no.</p>
+      <p class="pide"><a class="def" href="#def-forward">adb forward</a> → el móvil aparece como <code>localhost</code></p>
+    </div>
+  </article>
+
+  <article class="slide" data-t="La demo">
+    <div>
+      <p class="eb">La demo · una frase, dos servidores</p>
+      <h2>Del móvil a la web</h2>
+      <ol>
+        <li>Lee las notificaciones</li>
+        <li>Hace una foto</li>
+        <li>Crea un borrador con ella</li>
+      </ol>
+      <p class="nota">La foto viaja por un enlace, sin pasar por la IA.</p>
+    </div>
+    <figure><img src="img/foto-a-la-web.webp" width="1600" height="893" loading="lazy" alt="Una foto sale del móvil y aterriza en un borrador de una web."></figure>
+  </article>
+
+  <article class="slide practica" data-t="Práctica 3 · La demo" data-prompt="la demo">
+    <div>
+      <p class="eb">Práctica 3 de 7</p>
+      <h2>Pídele la demo</h2>
+      <ul>
+        <li><b>Antes:</b> móvil desbloqueado y en un soporte.</li>
+        <li><b>La IA:</b> encadena el móvil y WordPress.</li>
+        <li><b>Tú:</b> abres el borrador y decides si se publica.</li>
+      </ul>
+      <a class="mas" href="#web">En la guía →</a>
+    </div>
+    <div class="prompt-hueco"></div>
+  </article>
+
+  <article class="slide" data-t="Borrador, no publicar">
+    <div>
+      <p class="eb">Diseño que conviene copiar</p>
+      <h2>La IA prepara. Tú publicas.</h2>
+      <ul>
+        <li>Solo existe la herramienta de crear borradores.</li>
+        <li>Lo irreversible lo confirma una persona.</li>
+      </ul>
+    </div>
+    <figure><img src="img/borrador.webp" width="1600" height="893" loading="lazy" alt="Una IA entrega un borrador y una mano humana está a punto de pulsar el botón de publicar."></figure>
+  </article>
+
+  <article class="slide" data-t="El juego">
+    <div>
+      <p class="eb">Ahora jugamos</p>
+      <h2>Tú pones la X. La IA pone la O.</h2>
+      <p>Lee el tablero, espera tu turno y toca la pantalla.</p>
+      <p class="nota">Si jugáis bien, empate.</p>
+    </div>
+    <figure><img src="img/juego.webp" width="1600" height="893" loading="lazy" alt="Un tres en raya retro: una mano humana pone la X y una mano de luz pone la O."></figure>
+  </article>
+
+  <article class="slide practica" data-t="Práctica 4 · El juego" data-prompt="el juego">
+    <div>
+      <p class="eb">Práctica 4 de 7</p>
+      <h2>Juega contra la IA</h2>
+      <ul>
+        <li><b>La IA:</b> abre el juego y pone la O.</li>
+        <li><b>Tú:</b> tocas una casilla. No hace falta avisarle.</li>
+      </ul>
+      <a class="mas" href="#juego">En la guía →</a>
+    </div>
+    <div class="prompt-hueco"></div>
+  </article>
+
+  <article class="slide" data-t="Varios móviles">
+    <div>
+      <p class="eb">Un paso más</p>
+      <h2>Cada móvil es un servidor</h2>
+      <ul>
+        <li>Un nombre por dispositivo.</li>
+        <li>La IA los dirige por su nombre.</li>
+      </ul>
+    </div>
+    <figure><img src="img/varios-moviles.webp" width="1600" height="893" loading="lazy" alt="Una IA en el centro dirige dos móviles y una tableta, cada uno por su propia línea."></figure>
+  </article>
+
+  <article class="slide" data-t="Seguridad">
+    <div>
+      <p class="eb">Seguridad</p>
+      <h2>Lo que lee la IA no son órdenes</h2>
+      <ul>
+        <li>Un aviso o una web pueden esconder instrucciones.</li>
+        <li>Se llama <a class="def" href="#def-injection">prompt injection</a>.</li>
+        <li>Todo lo del móvil son datos.</li>
+      </ul>
+    </div>
+    <figure><img src="img/inyeccion.webp" width="1600" height="893" loading="lazy" alt="Un caballo de Troya escondido entre las notificaciones de un móvil."></figure>
+  </article>
+
+  <article class="slide solo" data-t="Cuatro mínimos">
+    <div>
+      <p class="eb">Antes de usarlo</p>
+      <h2>Cuatro mínimos</h2>
+      <div class="dos cuatro">
+        <article><h3>Móvil secundario</h3><p class="nota">O sin banca ni mensajería.</p></article>
+        <article><h3>Token siempre</h3><p class="nota">Nunca lo desactives.</p></article>
+        <article><h3><a class="def" href="#def-shell">Shell</a> apagado</h3><p class="nota">Tocar no es ejecutar.</p></article>
+        <article><h3>Apágalo al acabar</h3><p class="nota">Servidor y depuración USB.</p></article>
       </div>
-      <figure><img src="img/conector.webp" width="1600" height="893" loading="lazy" alt="Un asistente conectado con el mismo enchufe a un móvil, una web, una cámara y las notificaciones."></figure>
-    </article>
-    <article class="slide solo" data-sec="formas">
-      <div>
-        <p class="eb">Dos formas de conectar el móvil</p>
-        <div class="dos">
-          <article>
-            <h3>A · Desde el ordenador</h3>
-            <p>mobile-mcp habla con el móvil por <a class="def" href="#def-adb">adb</a>.</p>
-            <p class="nota">Rápido de montar. Funciona con móviles antiguos. Necesita el ordenador al lado.</p>
-          </article>
-          <article>
-            <h3>B · Dentro del móvil</h3>
-            <p>Una app lleva el servidor MCP dentro. Se entra por HTTP con un <a class="def" href="#def-token">token</a>.</p>
-            <p class="nota">Cámara y notificaciones. Android 13 o superior. <b>Es la que usamos hoy.</b></p>
-          </article>
-        </div>
-      </div>
-    </article>
-    <article class="slide" data-sec="parte-b">
-      <div>
-        <p class="eb">Cómo ve el móvil</p>
-        <h2>La IA lee la pantalla, no la mira</h2>
-        <p>Con el <a class="def" href="#def-accesibilidad">servicio de Accesibilidad</a>, cada pantalla llega como una lista de elementos con nombre y estado:</p>
-        <p class="pide">Casilla 5, centro: ocupada por X</p>
-        <p class="nota">Una web accesible es también una web que una IA puede usar.</p>
-      </div>
-      <figure><img src="img/accesibilidad.webp" width="1600" height="893" loading="lazy" alt="La pantalla de un móvil descompuesta en un árbol de elementos."></figure>
-    </article>
-    <article class="slide" data-sec="web">
-      <div>
-        <p class="eb">La demo · una frase, dos servidores</p>
-        <p class="pide">Mira las notificaciones de mi móvil, haz una foto y publica un borrador en la web con ella.</p>
-        <ol>
-          <li>Lee las notificaciones</li>
-          <li>Hace la foto</li>
-          <li>Pide un enlace temporal a la foto</li>
-          <li>WordPress la descarga y crea el <b>borrador</b></li>
-        </ol>
-        <p class="nota">La foto viaja por un enlace, sin pasar por la IA. Publicar lo decide una persona.</p>
-      </div>
-      <figure><img src="img/foto-a-la-web.webp" width="1600" height="893" loading="lazy" alt="Una foto sale del móvil y aterriza en un borrador de una web."></figure>
-    </article>
-    <article class="slide solo" data-sec="parte-b">
-      <div>
-        <p class="eb">En la sala</p>
-        <h2>Por cable, para no depender de la Wi‑Fi</h2>
-        <p>Las redes de eventos suelen aislar los dispositivos entre sí. Con <a class="def" href="#def-forward">adb forward</a>, el móvil aparece en el portátil como si fuera local:</p>
-        <p class="pide">adb forward tcp:8080 tcp:8080 → http://localhost:8080/mcp</p>
-        <p class="nota">Y WordPress, dentro de Docker, llega a la foto por <a class="def" href="#def-host-docker">host.docker.internal</a>.</p>
-      </div>
-    </article>
-    <article class="slide" data-sec="juego">
-      <div>
-        <p class="eb">Ahora jugamos</p>
-        <h2>Tú pones la X. La IA pone la O.</h2>
-        <p>La IA lee el tablero, espera tu turno y toca la pantalla por MCP.</p>
-        <p class="nota">Si jugáis bien, empate. La máquina tiene algo que decir al respecto.</p>
-      </div>
-      <figure><img src="img/juego.webp" width="1600" height="893" loading="lazy" alt="Un tres en raya retro en un móvil: una mano humana pone la X y una mano de luz pone la O."></figure>
-    </article>
-    <article class="slide" data-sec="seguridad">
-      <div>
-        <p class="eb">Seguridad</p>
-        <h2>Lo que lee la IA no son órdenes</h2>
-        <ul>
-          <li>Una notificación o una web pueden esconder instrucciones: <a class="def" href="#def-injection">prompt injection</a>.</li>
-          <li>Token siempre activado y <a class="def" href="#def-shell">shell</a> desactivado.</li>
-          <li>Móvil secundario, o sin banca ni mensajería abiertas.</li>
-          <li>Publicar, enviar o pagar lo confirma una persona.</li>
-        </ul>
-      </div>
-      <figure><img src="img/inyeccion.webp" width="1600" height="893" loading="lazy" alt="Un caballo de Troya escondido entre las notificaciones de un móvil."></figure>
-    </article>
-    <article class="slide" data-sec="fin">
-      <div>
-        <p class="eb">Pruébalo en casa</p>
-        <h2>Un prompt y la IA lo monta todo</h2>
-        <p>Instala Claude Code, pega el prompt del <a href="#atajo">atajo</a> y la IA hace el resto. Solo te pedirá que aceptes los avisos del móvil.</p>
-        <p class="nota">Guía: <code>noelserdna.github.io/taller-mcp-movil</code><br>Código: <code>github.com/noelserdna/taller-mcp-movil</code></p>
-      </div>
-      <figure class="qr-grande"><img src="qr.svg" alt="Código QR que abre esta guía: noelserdna.github.io/taller-mcp-movil"></figure>
-    </article>
+      <a class="mas" href="#seguridad">La lista completa →</a>
+    </div>
+  </article>
+
+  <article class="slide practica" data-t="Práctica 5 · Seguridad" data-prompt="revisión de seguridad">
+    <div>
+      <p class="eb">Práctica 5 de 7</p>
+      <h2>Que la IA revise tu montaje</h2>
+      <ul>
+        <li><b>La IA:</b> comprueba token, shell, red y permisos.</li>
+        <li><b>Tú:</b> decides qué cambiar. No toca nada sin permiso.</li>
+      </ul>
+    </div>
+    <div class="prompt-hueco"></div>
+  </article>
+
+  <article class="slide" data-t="Si algo falla">
+    <div>
+      <p class="eb">Cuando algo falla</p>
+      <h2>Casi siempre es una de estas tres</h2>
+      <ul>
+        <li>La app no está en pantalla: la cámara falla.</li>
+        <li>La Accesibilidad se ha desenlazado.</li>
+        <li>Las partes A y B a la vez.</li>
+      </ul>
+      <a class="mas" href="#problemas">Todos los problemas →</a>
+    </div>
+    <figure><img src="img/problemas.webp" width="1600" height="893" loading="lazy" alt="Un móvil sobre un banco de trabajo junto a una caja de herramientas."></figure>
+  </article>
+
+  <article class="slide practica" data-t="Práctica 6 · Diagnóstico" data-prompt="diagnóstico">
+    <div>
+      <p class="eb">Práctica 6 de 7</p>
+      <h2>Que la IA lo diagnostique</h2>
+      <ul>
+        <li><b>La IA:</b> mira sin cambiar nada y propone el arreglo.</li>
+        <li><b>Tú:</b> dices si lo aplica.</li>
+      </ul>
+    </div>
+    <div class="prompt-hueco"></div>
+  </article>
+
+  <article class="slide" data-t="¿Y en iPhone?">
+    <div>
+      <p class="eb">¿Y en iPhone?</p>
+      <h2>De momento, solo desde un Mac</h2>
+      <ul>
+        <li>No hay servidor MCP dentro del iPhone.</li>
+        <li>El simulador funciona bien.</li>
+        <li>El iPhone real pide Xcode.</li>
+      </ul>
+      <a class="mas" href="#iphone">En la guía →</a>
+    </div>
+    <figure><img src="img/iphone.webp" width="1600" height="893" loading="lazy" alt="Un teléfono dentro de una campana de cristal; la luz de la IA no la atraviesa."></figure>
+  </article>
+
+  <article class="slide practica" data-t="Práctica 7 · Al terminar" data-prompt="al terminar">
+    <div>
+      <p class="eb">Práctica 7 de 7</p>
+      <h2>Al terminar, apágalo</h2>
+      <ul>
+        <li><b>La IA:</b> para WordPress y el servidor del móvil.</li>
+        <li><b>Tú:</b> apagas la depuración USB.</li>
+      </ul>
+    </div>
+    <div class="prompt-hueco"></div>
+  </article>
+
+  <article class="slide" data-t="Glosario">
+    <div>
+      <p class="eb">Glosario</p>
+      <h2>Las palabras raras, explicadas</h2>
+      <p>adb, token, Accesibilidad, túnel…</p>
+      <a class="mas" href="#conceptos">Ver el glosario →</a>
+    </div>
+    <figure><img src="img/glosario.webp" width="1600" height="893" loading="lazy" alt="Un libro abierto del que salen iconos: una llave, un cable, un escudo y una terminal."></figure>
+  </article>
+
+  <article class="slide" data-t="Cierre">
+    <div>
+      <p class="eb">Llévatelo</p>
+      <h2>Todo está en la guía</h2>
+      <p>Los prompts, los pasos y el código.</p>
+      <p class="nota"><code>noelserdna.github.io/taller-mcp-movil</code><br><code>github.com/noelserdna/taller-mcp-movil</code></p>
+    </div>
+    <figure class="qr-grande"><img src="qr.svg" alt="Código QR que abre la guía: noelserdna.github.io/taller-mcp-movil"></figure>
+  </article>
+
 </div>
 
 <div class="wrap">
@@ -460,6 +748,7 @@ dl.glos dt:target+dd{background:var(--accent-soft);border-radius:6px;padding:.2r
 </table></div>
 
 <h2 id="elegidas">Las dos que recomendamos y qué les revisamos</h2>
+<figure class="ilu"><img src="img/revision.webp" width="1600" height="893" loading="lazy" alt="Ilustración: una lupa sobre líneas de código muestra un escudo con una marca de verificación."><figcaption>Antes de recomendar nada leímos el código: qué datos salen, cómo se entra y qué viene activado.</figcaption></figure>
 <p>Dar a un programa control del teléfono es una decisión seria, así que antes de recomendar nada leímos el código. No es una auditoría formal: es una revisión propia de las versiones indicadas, centrada en qué datos salen del dispositivo, cómo se autentica el acceso y qué viene activado por defecto.</p>
 <div class="pick">
   <article>
@@ -494,6 +783,7 @@ dl.glos dt:target+dd{background:var(--accent-soft);border-radius:6px;padding:.2r
 </div>
 
 <h2 id="requisitos">Qué necesitas</h2>
+<figure class="ilu"><img src="img/requisitos.webp" width="1600" height="893" loading="lazy" alt="Ilustración: un portátil, un cable USB y un móvil sobre una mesa."><figcaption>Un móvil Android, un ordenador y un cable de datos.</figcaption></figure>
 <ul>
   <li>Un móvil con <b>Android 13 o superior</b>. La parte A funciona también con versiones anteriores; la parte B no se instala por debajo de Android 13.</li>
   <li>Un ordenador con macOS, Windows o Linux, y <b><a href="https://nodejs.org">Node.js</a> 22 o superior</b>. Es el entorno que ejecuta mobile-mcp; con él viene <code>npx</code>, que descarga y lanza un paquete sin instalarlo de forma permanente.</li>
@@ -504,6 +794,7 @@ dl.glos dt:target+dd{background:var(--accent-soft);border-radius:6px;padding:.2r
 <div class="note risk"><b>Antes de empezar</b>Usa un teléfono secundario si puedes. Si es tu móvil personal, cierra banca, monederos y mensajería y no pidas al asistente nada que pase por esas apps.</div>
 
 <h2 id="atajo">Atajo: que la IA lo monte todo</h2>
+<figure class="ilu"><img src="img/atajo.webp" width="1600" height="893" loading="lazy" alt="Ilustración: una IA trabaja con un portátil y un móvil junto a una lista con marcas verdes; una persona descansa al fondo."><figcaption>La IA hace el montaje y te devuelve una lista de comprobación.</figcaption></figure>
 <p>Todos los pasos de esta guía puede hacerlos Claude Code por ti. En cada parte hay un recuadro <b>«Prompt para Claude Code»</b>: lo copias, lo pegas en Claude Code y lo ejecuta, pidiéndote permiso antes de cada comando. Solo te parará para lo que exige tus manos: aceptar un aviso en el móvil, conceder un permiso o reiniciar Claude Code.</p>
 <p>Lo único que tienes que instalar tú es Claude Code:</p>
 <div class="cmd"><div class="os">Windows · PowerShell</div><pre><code>irm https://claude.ai/install.ps1 | iex</code></pre></div>
@@ -586,6 +877,7 @@ Cierra con una línea: «Todo en verde» si todo es ✅, o qué falta.</code></p
 <p>Si prefieres entender cada pieza, sigue los pasos de las secciones siguientes; cada una tiene también su propio prompt.</p>
 
 <h2 id="windows">Si usas Windows</h2>
+<figure class="ilu"><img src="img/windows.webp" width="1600" height="893" loading="lazy" alt="Ilustración: un portátil con una terminal recibe paquetes de software; al lado, un móvil conectado."><figcaption>En Windows todo se instala desde la terminal, con winget.</figcaption></figure>
 <p>Montamos el taller en un Mac y el 27 de noviembre de 2026 lo repetimos de cero en un portátil con Windows 10: las dos partes, la demo con WordPress y el juego funcionaron. Estas son las diferencias que encontramos.</p>
 <div class="cmd ia"><div class="os">Prompt para Claude Code · preparar Windows</div><pre><code>Antes de hacer nada, comprueba qué está ya hecho y no lo repitas. Estoy en Windows. Comprueba si tengo Git, adb (Google.PlatformTools) y Docker Desktop (Docker.DockerDesktop), e instala con winget lo que falte. Si Docker Desktop pide permisos de administrador o reiniciar, avísame y espera; después ábrelo y espera a que el motor esté en marcha. Recuerda que esta terminal no verá el PATH nuevo: usa las rutas completas mientras tanto y dime si tengo que reiniciar Claude Code. Para los comandos de adb con rutas usa Git Bash con MSYS_NO_PATHCONV=1.
 
@@ -633,6 +925,7 @@ claude mcp list</code></pre></div>
 </ol>
 
 <h2 id="parte-a">Parte A: desde el ordenador, con mobile-mcp</h2>
+<figure class="ilu"><img src="img/parte-a.webp" width="1600" height="893" loading="lazy" alt="Ilustración: un portátil envía pulsos de luz por un cable USB hasta un móvil."><figcaption>En la parte A, el ordenador envía las órdenes al móvil por el cable, con adb.</figcaption></figure>
 <div class="cmd ia"><div class="os">Prompt para Claude Code · parte A</div><pre><code>Antes de hacer nada, comprueba qué está ya hecho y no lo repitas. Monta mobile-mcp para controlar mi Android desde este ordenador:
 1. Instala adb (platform-tools) con el gestor de paquetes de mi sistema si no lo tengo.
 2. Ejecuta adb devices. Si el móvil no aparece o sale «unauthorized», dime exactamente qué tengo que activar o aceptar en el teléfono (Opciones de desarrollador, Depuración USB y, si es un Xiaomi, «Depuración USB (ajustes de seguridad)») y espera.
@@ -704,6 +997,7 @@ Cierra con una línea: «Todo en verde» si todo es ✅, o qué falta.</code></p
 </ol>
 
 <h2 id="parte-b">Parte B: el servidor dentro del móvil</h2>
+<figure class="ilu"><img src="img/parte-b.webp" width="1600" height="893" loading="lazy" alt="Ilustración: un móvil visto por dentro, con un pequeño servidor en su interior."><figcaption>En la parte B, el servidor MCP vive dentro del propio móvil.</figcaption></figure>
 <p>Ahora el servidor MCP es una app del propio teléfono. El asistente se conecta a ella por HTTP; adb deja de hacer falta.</p>
 <div class="note risk"><b>No mezcles las dos partes</b>mobile-mcp deja en el teléfono un proceso auxiliar que sigue vivo media hora. Mientras existe, Android suspende todos los servicios de Accesibilidad y la app de esta parte no funciona. Antes de empezar, ciérralo: <code>adb shell pkill -f mobilecli</code>. Lo comprobamos en Windows: bastó una prueba con mobile-mcp para que la app de esta parte perdiera la Accesibilidad hasta cerrarlo y volver a activarla.</div>
 <div class="cmd ia"><div class="os">Prompt para Claude Code · parte B, por cable</div><pre><code>Antes de hacer nada, comprueba qué está ya hecho y no lo repitas. Configura Android Remote Control MCP en mi móvil, que está conectado por USB con adb:
@@ -761,6 +1055,7 @@ Cierra con una línea: «Todo en verde» si todo es ✅, o qué falta.</code></p
       <li><b>MCP Tools</b>: desactiva las cinco herramientas de <b>shell</b>.</li>
       <li><b>Access</b>: deja el <a class="def" href="#def-token">token Bearer</a> activado. Es la contraseña que tu ordenador enviará en cada petición; la app genera una al instalarse. Desactiva OAuth si no vas a conectarlo a claude.ai.</li>
     </ul>
+    <figure class="ilu"><img src="img/token.webp" width="1600" height="893" loading="lazy" alt="Ilustración: una llave de luz verde viaja de un portátil a la cerradura de un móvil."><figcaption>El token es la llave: quien lo tiene, entra.</figcaption></figure>
     <p>El resto de opciones están descritas en la <a href="https://github.com/danielealbano/android-remote-control-mcp#configuration">documentación del proyecto</a>, y la lista completa de herramientas en <a href="https://github.com/danielealbano/android-remote-control-mcp/blob/main/docs/MCP_TOOLS.md">MCP_TOOLS.md</a>.</p>
     <p>Si hiciste la parte A y tienes adb conectado, puedes aplicar todo con un comando. Genera antes un token propio:</p>
     <div class="cmd"><pre><code>TOKEN=$(openssl rand -hex 24); echo $TOKEN
@@ -828,6 +1123,7 @@ adb shell am broadcast -a $P.ADB_CONFIGURE \
   <li><div>
     <h3>Un segundo teléfono</h3>
     <p>Repite los pasos con otro slug (<code>tablet</code>, <code>pixel</code>) y añade otra entrada con <code>claude mcp add</code>. Cada dispositivo aporta su propio juego de herramientas con su prefijo, y puedes dirigirte a cada uno por su nombre en la misma conversación.</p>
+    <figure class="ilu"><img src="img/varios-moviles.webp" width="1600" height="893" loading="lazy" alt="Ilustración: una IA en el centro dirige dos móviles y una tableta, cada uno por su propia línea."><figcaption>Cada móvil es un servidor MCP independiente, con su propio nombre.</figcaption></figure>
   </div></li>
 </ol>
 <div class="note info"><b>Fuera de casa</b>Para usarlo desde otra red hay dos caminos. Con una VPN como <a href="https://tailscale.com">Tailscale</a>, que une tus dispositivos en una red privada aunque estén en sitios distintos, instalada en el móvil y en el ordenador, eliges «Specific IP» como dirección de escucha y pones la IP de la VPN: solo esa red llega al servidor. O activas el túnel de la app, que publica una URL https; es lo que hace falta para añadirlo como conector personalizado en claude.ai con OAuth. El túnel expone el teléfono a internet: no lo actives sin el token y sin tener claro para qué.</div>
@@ -872,6 +1168,7 @@ Cierra con una línea: «Demo completa» si todo es ✅, o qué falta.</code></p
 </table></div>
 <p>Dos detalles de diseño que merece la pena copiar. La foto viaja del teléfono a la web por un enlace, sin pasar por el modelo. Y la herramienta de WordPress solo crea borradores: no existe ninguna para publicar, de modo que esa decisión la toma una persona.</p>
 <figure class="ilu"><img src="img/foto-a-la-web.webp" width="1600" height="893" loading="lazy" alt="Ilustración: una foto sale del móvil siguiendo una línea de puntos y aterriza como imagen destacada en un borrador de una web abierta en un portátil; la IA observa desde arriba sin tocarla."><figcaption>La IA coordina, pero no transporta la foto: le pasa a WordPress el enlace, y WordPress la descarga directamente del móvil.</figcaption></figure>
+<figure class="ilu"><img src="img/borrador.webp" width="1600" height="893" loading="lazy" alt="Ilustración: una IA entrega un borrador y una mano humana está a punto de pulsar el botón de publicar."><figcaption>La IA prepara el borrador; publicar lo decide una persona.</figcaption></figure>
 <p>Para que el servidor pueda guardar la foto hay que darle permiso de escritura en una carpeta, desde <b>Settings → Storage</b> en la app.</p>
 <div class="note"><b>WordPress en Docker y móvil por cable</b>Con el modo por cable, el enlace de la foto llega como <code>http://localhost:8080/…</code>. Dentro de un contenedor, <code>localhost</code> es el propio contenedor y no tu ordenador, así que WordPress no encuentra la foto. Con Docker Desktop el ordenador se alcanza como <a class="def" href="#def-host-docker"><code>host.docker.internal</code></a>, y el plugin del taller cambia un nombre por el otro antes de descargar. En Linux hay que añadirlo al servicio con <code>extra_hosts: ["host.docker.internal:host-gateway"]</code>. Lo comprobamos en Windows con Docker Desktop.</div>
 <figure>
@@ -916,6 +1213,7 @@ Cierra con una línea: «Todo en verde» si todo es ✅, o qué falta.</code></p
 <p class="tu"><b>Lo que harás tú:</b> abrir Docker Desktop si no estaba en marcha y reiniciar Claude Code. Después, pide la demo con la frase de arriba.</p>
 
 <h2 id="problemas">Problemas que nos encontramos</h2>
+<figure class="ilu"><img src="img/problemas.webp" width="1600" height="893" loading="lazy" alt="Ilustración: un móvil sobre un banco de trabajo junto a una caja de herramientas."><figcaption>Casi todos los fallos tienen arreglo en un minuto.</figcaption></figure>
 <div class="cmd ia"><div class="os">Prompt para Claude Code · diagnóstico</div><pre><code>Algo no funciona con el móvil. Diagnostica sin cambiar nada todavía: estado de adb devices; si el servicio de Accesibilidad de Android Remote Control MCP está enlazado (adb shell dumpsys accessibility, busca «Bound services»); si hay un proceso mobilecli vivo; si la pantalla está encendida; si sigue el adb forward y si el servidor responde en /health. Si estás en la carpeta del taller, ejecuta también bash 3-comprobar.sh. Dime la causa más probable según la tabla de problemas de https://noelserdna.github.io/taller-mcp-movil/#problemas y propón el arreglo antes de aplicarlo.
 
 Al terminar (o si ya estaba todo hecho), responde solo con esta lista de comprobación, una línea por punto: ✅ si está bien, ❌ si falla (y cómo lo arreglas) o ✋ si me toca a mí:
@@ -983,6 +1281,7 @@ Al terminar (o si ya estaba todo hecho), responde solo con esta lista de comprob
 Cierra con una línea: «Todo apagado» si todo es ✅, o qué falta.</code></pre></div>
 
 <h2 id="iphone">¿Y en iPhone?</h2>
+<figure class="ilu"><img src="img/iphone.webp" width="1600" height="893" loading="lazy" alt="Ilustración: un teléfono dentro de una campana de cristal; la luz de la IA no la atraviesa."><figcaption>El iPhone es una plataforma cerrada: hoy solo se llega a él desde un Mac.</figcaption></figure>
 <p>Apple no ofrece nada equivalente a adb ni permite un servicio de accesibilidad de terceros, así que no existe un servidor MCP dentro del iPhone. Lo que hay hoy:</p>
 <ul>
   <li><b>Simulador de iOS</b>: bien resuelto, con mobile-mcp o <a href="https://github.com/joshuayoes/ios-simulator-mcp">ios-simulator-mcp</a>. El simulador es un iPhone virtual que corre en el Mac y viene con <a href="https://developer.apple.com/xcode/">Xcode</a>, el entorno de desarrollo de Apple.</li>
@@ -1141,27 +1440,10 @@ Cierra con una línea: «Todo apagado» si todo es ✅, o qué falta.</code></pr
     });
   });
 
-  // ===== Modo presentación: toda la página (introducción + guía) como diapositivas a pantalla completa =====
+  // ===== Modo presentación: diapositivas de conceptos y prácticas con prompts, a pantalla completa =====
   (function(){
-    var pres=null, track, num, tot, barra, menu, slides=[], ids={}, abierta=false;
-    var LIMITE=760;
-    var peso=function(n){
-      var t=(n.textContent||'').replace(/\s+/g,' ').length;
-      if(n.matches&&(n.matches('figure, .diagram')||n.querySelector&&n.querySelector('img, svg')))t+=900;
-      if(n.matches&&n.matches('.cmd'))t=Math.round(t*0.9)+150;
-      return t;
-    };
-    var limpiar=function(c){
-      if(c.removeAttribute)c.removeAttribute('id');
-      if(c.querySelectorAll){
-        c.querySelectorAll('[id]').forEach(function(e){e.removeAttribute('id');});
-        c.querySelectorAll('.cmd > button').forEach(function(b){b.remove();});
-        c.querySelectorAll('img[loading]').forEach(function(i){i.removeAttribute('loading');});
-        c.querySelectorAll('a[href^="http"]').forEach(function(a){a.target='_blank';a.rel='noopener';});
-      }
-      return c;
-    };
-    var copiar=function(box){
+    var pres=null, track, num, tot, barra, menu, total=0, abierta=false;
+    var boton=function(box){
       var pre=box.querySelector('pre'), b=document.createElement('button'); if(!pre)return;
       b.type='button'; b.textContent='Copiar';
       b.addEventListener('click',function(){
@@ -1171,108 +1453,43 @@ Cierra con una línea: «Todo apagado» si todo es ✅, o qué falta.</code></pr
       });
       box.appendChild(b);
     };
-    var recogerIds=function(orig,i){
-      if(orig.id&&!(orig.id in ids))ids[orig.id]=i;
-      if(orig.querySelectorAll)orig.querySelectorAll('[id]').forEach(function(e){if(!(e.id in ids))ids[e.id]=i;});
-    };
-    // Una diapositiva: {sec, nodos:[originales], titulo (h2 original o null), etiqueta}
-    var nueva=function(sec,etiqueta){var d={sec:sec,etiqueta:etiqueta||sec,nodos:[],peso:0};slides.push(d);return d;};
-
     var construir=function(){
-      // 1. Las diapositivas de introducción, tal cual
-      var res={}, usadas={};
-      document.querySelectorAll('#resumenes > .slide').forEach(function(s){
-        var k=s.getAttribute('data-sec'); (res[k]=res[k]||[]).push(s);
-        s.querySelectorAll('img').forEach(function(im){usadas[im.getAttribute('src')]=1;});
-      });
-      var poner=function(k,nombre){(res[k]||[]).forEach(function(s){var d=nueva(nombre,nombre);d.intro=true;d.nodos.push(s);if(!(k in ids))ids[k]=slides.length-1;});};
-      poner('inicio','Inicio');
-      // 2. La guía
-      var wrap=document.querySelector('.wrap'); if(!wrap)return;
-      var sec='La guía', act=null, parte=0;
-      var cerrar=function(){act=null;};
-      var meter=function(n,w,solo){
-        if(solo){var d=nueva(sec,sec+(parte?' (sigue)':''));parte++;d.nodos.push(n);d.peso=w;act=null;return;}
-        if(!act||(act.peso+w>LIMITE&&act.peso>0)){act=nueva(sec,sec+(parte?' (sigue)':''));parte++;}
-        act.nodos.push(n); act.peso+=w;
-      };
-      [].forEach.call(wrap.children,function(n){
-        if(n.matches('header')){var d=nueva('La guía completa');d.nodos.push(n);d.cabecera=true;act=null;return;}
-        if(n.matches('.pasos-bar'))return;
-        if(n.matches('figure.ilu')){var im0=n.querySelector('img');if(im0&&usadas[im0.getAttribute('src')])return;}
-        if(n.tagName==='H2'){sec=n.textContent.trim();parte=0;poner(n.id,sec);act=nueva(sec,sec);parte=1;act.nodos.push(n);return;}
-        if(n.tagName==='FOOTER'){poner('fin','Para terminar');sec='Créditos';parte=0;act=null;meter(n,peso(n),true);return;}
-        if(n.matches('ol.steps')){
-          var lis=n.children, tot=lis.length;
-          [].forEach.call(lis,function(li,k){
-            var body=li.querySelector(':scope > div')||li, g=null, primera=true;
-            [].forEach.call(body.children,function(ch){
-              var w=peso(ch);
-              if(!g||(g.peso+w>LIMITE&&g.peso>0)){g=nueva(sec,sec+' · paso '+(k+1)+' de '+tot+(primera?'':' (sigue)'));g.paso=k+1;primera=false;}
-              g.nodos.push(ch); g.peso+=w;
-            });
-          });
-          act=null; parte++; return;
-        }
-        if(n.matches('.tw')&&n.querySelector('tbody')){
-          var filas=n.querySelectorAll('tbody tr'), g=Math.ceil(filas.length/Math.ceil(filas.length/5));
-          for(var i=0;i<filas.length;i+=g){meter({tabla:n,desde:i,hasta:Math.min(filas.length,i+g)},LIMITE,true);}
-          return;
-        }
-        if(n.matches('dl.glos')){
-          var dts=n.querySelectorAll('dt');
-          var gg=Math.ceil(dts.length/Math.ceil(dts.length/4));
-          for(var j=0;j<dts.length;j+=gg){meter({glos:n,desde:j,hasta:Math.min(dts.length,j+gg)},LIMITE,true);}
-          return;
-        }
-        if(n.matches('.pick')){[].forEach.call(n.children,function(a){meter({pick:a},LIMITE,true);});return;}
-        meter(n,peso(n),false);
-      });
-
-      // 3. Pintar
+      var src=document.querySelectorAll('#resumenes > .slide'); total=src.length;
       pres=document.createElement('div'); pres.className='pres'; pres.hidden=true;
       pres.setAttribute('role','dialog'); pres.setAttribute('aria-label','Presentación a pantalla completa');
       pres.innerHTML='<div class="pres-prog"><i></i></div><div class="pres-track" tabindex="0"></div>'+
-        '<div class="pres-bar"><span class="pres-num"><b>1</b> / <span>1</span></span><select aria-label="Ir a una sección"></select>'+
+        '<div class="pres-bar"><span class="pres-num"><b>1</b> / <span>1</span></span><select aria-label="Ir a una diapositiva"></select>'+
         '<span class="pres-ctl"><button type="button" class="ant" aria-label="Anterior">←</button><button type="button" class="sig" aria-label="Siguiente">→</button><button type="button" class="salir">Salir (Esc)</button></span></div>';
       document.body.appendChild(pres);
       track=pres.querySelector('.pres-track'); num=pres.querySelector('.pres-num b'); tot=pres.querySelector('.pres-num span'); barra=pres.querySelector('.pres-prog i'); menu=pres.querySelector('select');
-      tot.textContent=slides.length;
-      var vistas={};
-      slides.forEach(function(d,i){
-        var s=document.createElement('section'); s.className='ps'+(d.intro?' ps-intro':'');
+      tot.textContent=total;
+      var etiquetas=document.querySelectorAll('.wrap .cmd.ia .os');
+      [].forEach.call(src,function(s,i){
+        var sec=document.createElement('section'); sec.className='ps ps-intro';
         var inn=document.createElement('div'); inn.className='ps-in';
-        if(!d.intro&&!d.cabecera){var eb=document.createElement('p');eb.className='ps-eb';eb.textContent=d.etiqueta;inn.appendChild(eb);}
-        d.nodos.forEach(function(o){
-          var c;
-          if(o.tabla){
-            c=limpiar(o.tabla.cloneNode(true)); var tr=c.querySelectorAll('tbody tr');
-            [].forEach.call(tr,function(r,k){if(k<o.desde||k>=o.hasta)r.remove();});
-          } else if(o.glos){
-            c=document.createElement('dl'); c.className='glos';
-            var dts=o.glos.querySelectorAll('dt');
-            for(var k=o.desde;k<o.hasta;k++){recogerIds(dts[k],i);c.appendChild(limpiar(dts[k].cloneNode(true)));var dd=dts[k].nextElementSibling;if(dd)c.appendChild(limpiar(dd.cloneNode(true)));}
-          } else if(o.pick){
-            c=document.createElement('div'); c.className='pick'; c.appendChild(limpiar(o.pick.cloneNode(true)));
-          } else if(d.paso){
-            recogerIds(o,i);
-            if(!d.caja){var pp=document.createElement('div');pp.className='ps-paso';var nn=document.createElement('span');nn.className='ps-pnum';nn.textContent=('0'+d.paso).slice(-2);pp.appendChild(nn);d.caja=document.createElement('div');pp.appendChild(d.caja);inn.appendChild(pp);}
-            d.caja.appendChild(limpiar(o.cloneNode(true))); return;
-          } else {
-            recogerIds(o,i); c=limpiar(o.cloneNode(true));
-            if(d.cabecera){c.querySelectorAll('.presentar').forEach(function(b){b.remove();});}
+        var c=s.cloneNode(true);
+        c.querySelectorAll('img[loading]').forEach(function(im){im.removeAttribute('loading');});
+        c.querySelectorAll('a[href^="http"]').forEach(function(a){a.target='_blank';a.rel='noopener';});
+        var h=c.querySelector('.prompt-hueco'), lab=s.getAttribute('data-prompt'), cp=s.getAttribute('data-copia');
+        if(h&&lab){
+          var os=[].filter.call(etiquetas,function(o){return o.textContent.split(' · ').slice(1).join(' · ')===lab;})[0];
+          if(os){
+            var box=document.createElement('div'); box.className='cmd ia';
+            box.innerHTML='<div class="os">Prompt para Claude Code</div><pre><code></code></pre>';
+            box.querySelector('code').textContent=os.parentNode.querySelector('pre').textContent;
+            h.appendChild(box); boton(box);
           }
-          inn.appendChild(c);
-        });
-        inn.querySelectorAll('.cmd').forEach(copiar);
-        s.appendChild(inn); track.appendChild(s);
-        if(!(d.sec in vistas)){vistas[d.sec]=i;var op=document.createElement('option');op.value=i;op.textContent=d.sec;menu.appendChild(op);}
+        }
+        if(h&&cp){var o2=document.querySelector(cp); if(o2)h.appendChild(o2.cloneNode(true));}
+        inn.appendChild(c); sec.appendChild(inn); track.appendChild(sec);
+        var op=document.createElement('option'); op.value=i; op.textContent=(i+1)+' · '+(s.getAttribute('data-t')||''); menu.appendChild(op);
       });
-      // Enlaces internos: saltan a la diapositiva que tiene el destino
+      // Un enlace a la guía: sale de la presentación y salta a esa parte
       track.addEventListener('click',function(e){
         var a=e.target.closest&&e.target.closest('a[href^="#"]'); if(!a)return;
-        var id=a.getAttribute('href').slice(1); e.preventDefault();
-        if(id in ids)ir(ids[id]); else if(id==='presentacion')ir(0);
+        e.preventDefault(); var dest=a.getAttribute('href');
+        var go=function(){cerrarVista();location.hash=dest;};
+        if(document.fullscreenElement===pres)document.exitFullscreen().then(go,go); else go();
       });
       pres.querySelector('.ant').addEventListener('click',function(){ir(actual()-1);});
       pres.querySelector('.sig').addEventListener('click',function(){ir(actual()+1);});
@@ -1281,23 +1498,10 @@ Cierra con una línea: «Todo apagado» si todo es ✅, o qué falta.</code></pr
       var t; track.addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(marcar,80);},{passive:true});
     };
     var actual=function(){return Math.round(track.scrollLeft/Math.max(1,track.clientWidth));};
-    var encajar=function(i){
-      var s=track.children[i]; if(!s||s.classList.contains('ps-intro'))return;
-      var inn=s.firstChild, fs=Math.max(16,Math.min(innerWidth/46,innerHeight/24)), n=0;
-      inn.style.fontSize=fs+'px';
-      while(inn.scrollHeight>inn.clientHeight+2&&fs>15&&n<40){fs*=0.94;inn.style.fontSize=fs+'px';n++;}
-    };
-    var marcar=function(){
-      var i=actual(); num.textContent=i+1; barra.style.width=((i+1)/slides.length*100)+'%';
-      var sec=slides[i].sec, mejor=0; [].forEach.call(menu.options,function(o){if(+o.value<=i&&slides[+o.value].sec===sec)mejor=o.value;}); menu.value=mejor;
-      [i-1,i,i+1].forEach(encajar);
-    };
-    var ir=function(i){i=Math.max(0,Math.min(slides.length-1,i));track.scrollTo({left:i*track.clientWidth});setTimeout(marcar,30);};
-    var salir=function(){
-      if(document.fullscreenElement===pres){document.exitFullscreen();return;}
-      cerrarVista();
-    };
+    var marcar=function(){var i=actual();num.textContent=i+1;barra.style.width=((i+1)/total*100)+'%';menu.value=i;};
+    var ir=function(i){i=Math.max(0,Math.min(total-1,i));track.scrollTo({left:i*track.clientWidth});setTimeout(marcar,30);};
     var cerrarVista=function(){if(!pres)return;pres.hidden=true;abierta=false;document.body.classList.remove('presentando');};
+    var salir=function(){if(document.fullscreenElement===pres)document.exitFullscreen();else cerrarVista();};
     window.presentar=function(desde){
       if(!pres)construir();
       pres.hidden=false; abierta=true; document.body.classList.add('presentando');
@@ -1305,8 +1509,11 @@ Cierra con una línea: «Todo apagado» si todo es ✅, o qué falta.</code></pr
       var p=pres.requestFullscreen?pres.requestFullscreen():null;
       if(p&&p.then)p.then(function(){setTimeout(go,60);},function(){go();}); else go();
     };
-    document.addEventListener('fullscreenchange',function(){if(!document.fullscreenElement&&abierta)cerrarVista();else if(abierta)setTimeout(function(){var i=actual();track.scrollLeft=i*track.clientWidth;marcar();},60);});
-    window.addEventListener('resize',function(){if(abierta){var i=actual();track.scrollLeft=i*track.clientWidth;marcar();}});
+    document.addEventListener('fullscreenchange',function(){
+      if(!abierta)return;
+      if(!document.fullscreenElement)cerrarVista(); else setTimeout(function(){track.scrollLeft=actual()*track.clientWidth;marcar();},60);
+    });
+    window.addEventListener('resize',function(){if(abierta){track.scrollLeft=actual()*track.clientWidth;marcar();}});
     document.addEventListener('keydown',function(e){
       if(!abierta)return;
       if(e.target&&e.target.tagName==='SELECT')return;
@@ -1314,12 +1521,10 @@ Cierra con una línea: «Todo apagado» si todo es ✅, o qué falta.</code></pr
       if(k==='ArrowRight'||k==='PageDown'||k===' '){e.preventDefault();e.stopImmediatePropagation();ir(actual()+1);}
       else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();e.stopImmediatePropagation();ir(actual()-1);}
       else if(k==='Home'){e.preventDefault();ir(0);}
-      else if(k==='End'){e.preventDefault();ir(slides.length-1);}
+      else if(k==='End'){e.preventDefault();ir(total-1);}
       else if(k==='Escape'){cerrarVista();}
     },true);
-    document.querySelectorAll('.presentar').forEach(function(b){b.addEventListener('click',function(){
-      var d=b.getAttribute('data-desde'); if(d==='guia'){if(!pres)construir();var j=0;slides.some(function(s,i){if(s.cabecera){j=i;return true;}});window.presentar(j);}else window.presentar(0);
-    });});
+    document.querySelectorAll('.presentar').forEach(function(b){b.addEventListener('click',function(){window.presentar(0);});});
   })();
 
 })();
