@@ -103,6 +103,24 @@ figure{margin:1.6rem 0}
 figcaption{font-size:.88rem;color:var(--muted);margin-top:.5rem;max-width:68ch}
 figure .diagram{margin:0}
 .diagram .t13{font-size:13px}
+/* Pasos en carrusel: cada paso es una tarjeta que se pasa en horizontal; la altura sigue al paso visible */
+.pasos-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem .8rem;margin:1.2rem 0 .6rem}
+.pasos-num{font-family:var(--f-mono);font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.pasos-num b{color:var(--accent);font-weight:500}
+.puntos{display:flex;flex-wrap:wrap;gap:.35rem}
+.puntos button{width:.7rem;height:.7rem;padding:0;border-radius:50%;border:1px solid var(--accent);background:transparent;cursor:pointer}
+.puntos button[aria-current="step"]{background:var(--accent)}
+.pasos-ctl{display:flex;flex-wrap:wrap;gap:.4rem}
+.pasos-ctl button{font:500 .8rem var(--f-mono);color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:.35rem .65rem;cursor:pointer}
+.pasos-ctl button:disabled{opacity:.4;cursor:default}
+ol.steps.carrusel{display:flex;gap:0;margin-top:0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;align-items:flex-start;border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:12px;background:var(--surface);transition:height .25s ease}
+ol.steps.carrusel::-webkit-scrollbar{display:none}
+ol.steps.carrusel>li{flex:0 0 100%;box-sizing:border-box;scroll-snap-align:start;padding:clamp(1rem,3vw,1.8rem)}
+ol.steps.carrusel>li>div{border-bottom:0;padding-bottom:0}
+ol.steps.carrusel>li::before{font-size:1rem}
+.lista .puntos,.lista .pasos-ctl .nav{display:none}
+@media (prefers-reduced-motion:reduce){ol.steps.carrusel{scroll-behavior:auto;transition:none}}
+
 .resultado pre{font-family:var(--f-mono);font-size:.84rem;line-height:1.7;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:.9rem 1.1rem;margin:.4rem 0 .6rem;overflow-x:auto}
 .resultado b{color:var(--accent)}
 /* Presentación: carrusel horizontal con scroll-snap, una diapositiva 16:9 por pantalla */
@@ -1013,6 +1031,59 @@ Cierra con una línea: «Todo apagado» si todo es ✅, o qué falta.</code></pr
       document.exitFullscreen().then(function(){location.hash=h;});
     });
   }
+
+
+  // Pasos en carrusel horizontal, con opción de verlos como lista (se recuerda en este navegador)
+  var modo='carrusel'; try{modo=localStorage.getItem('guia-pasos')||'carrusel';}catch(e){}
+  var carruseles=[];
+  document.querySelectorAll('ol.steps').forEach(function(ol,k){
+    var items=ol.children, total=items.length;
+    var bar=document.createElement('div'); bar.className='pasos-bar';
+    bar.innerHTML='<span class="pasos-num">Paso <b>1</b> de '+total+'</span><div class="puntos" role="group" aria-label="Ir a un paso"></div>'+
+      '<div class="pasos-ctl"><button type="button" class="nav ant" aria-label="Paso anterior">←</button><button type="button" class="nav sig" aria-label="Paso siguiente">→</button><button type="button" class="modo"></button></div>';
+    ol.parentNode.insertBefore(bar,ol);
+    var num=bar.querySelector('.pasos-num b'), puntos=bar.querySelector('.puntos'), ant=bar.querySelector('.ant'), sig=bar.querySelector('.sig'), bModo=bar.querySelector('.modo');
+    for(var i=0;i<total;i++){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Paso '+(i+1));(function(i){b.addEventListener('click',function(){ir(i);});})(i);puntos.appendChild(b);}
+    var actual=function(){return Math.round(ol.scrollLeft/Math.max(1,ol.clientWidth));};
+    var ajustar=function(){
+      if(!ol.classList.contains('carrusel')){ol.style.height='';return;}
+      var i=actual(); ol.style.height=items[i].offsetHeight+'px'; num.textContent=i+1;
+      [].forEach.call(puntos.children,function(p,j){if(j===i)p.setAttribute('aria-current','step');else p.removeAttribute('aria-current');});
+      ant.disabled=i===0; sig.disabled=i===total-1;
+    };
+    var ir=function(i){i=Math.max(0,Math.min(total-1,i));ol.scrollTo({left:i*ol.clientWidth});};
+    var t; ol.addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(ajustar,60);},{passive:true});
+    ant.addEventListener('click',function(){ir(actual()-1);});
+    sig.addEventListener('click',function(){ir(actual()+1);});
+    var aplicar=function(m){
+      var c=m==='carrusel'; ol.classList.toggle('carrusel',c); bar.classList.toggle('lista',!c);
+      bModo.textContent=c?'Ver como lista':'Ver como pasos'; num.parentNode.hidden=!c;
+      if(c){ol.tabIndex=0;ol.setAttribute('aria-roledescription','carrusel');}else{ol.removeAttribute('tabindex');ol.removeAttribute('aria-roledescription');}
+      ajustar();
+    };
+    bModo.addEventListener('click',function(){
+      modo=ol.classList.contains('carrusel')?'lista':'carrusel';
+      try{localStorage.setItem('guia-pasos',modo);}catch(e){}
+      carruseles.forEach(function(c){c.aplicar(modo);});
+      bar.scrollIntoView({block:'start'});
+    });
+    carruseles.push({ol:ol,bar:bar,aplicar:aplicar,ajustar:ajustar,ir:ir,actual:actual,total:total});
+    aplicar(modo);
+  });
+  window.addEventListener('resize',function(){carruseles.forEach(function(c){if(c.ol.classList.contains('carrusel')){c.ol.scrollLeft=c.actual()*c.ol.clientWidth;c.ajustar();}});});
+  window.addEventListener('load',function(){carruseles.forEach(function(c){c.ajustar();});});
+  // Flechas del teclado: mueven el carrusel de pasos que está en el centro de la pantalla
+  document.addEventListener('keydown',function(e){
+    if(e.altKey||e.ctrlKey||e.metaKey||document.fullscreenElement)return;
+    var t=e.target; if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'))return;
+    if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
+    var mid=innerHeight/2;
+    carruseles.forEach(function(c){
+      if(!c.ol.classList.contains('carrusel'))return;
+      var r=c.ol.getBoundingClientRect(), rb=c.bar.getBoundingClientRect();
+      if(rb.top<mid&&r.bottom>mid){e.preventDefault();c.ir(c.actual()+(e.key==='ArrowRight'?1:-1));}
+    });
+  });
 
 })();
 </script>
