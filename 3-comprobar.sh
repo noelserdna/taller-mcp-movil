@@ -12,7 +12,7 @@ mcp_ok() { curl -s -m 8 -X POST "$1" -H "Authorization: $2" -H 'Content-Type: ap
   -H 'Accept: application/json, text/event-stream' -d "$INIT" 2>/dev/null | grep -q serverInfo; }
 
 echo "Herramientas"
-for c in docker adb claude scrcpy; do command -v "$c" >/dev/null && bien "$c" || mal "$c no está en el PATH"; done
+for c in docker adb claude; do command -v "$c" >/dev/null && bien "$c" || mal "$c no está en el PATH"; done
 
 echo "WordPress"
 docker info >/dev/null 2>&1 && bien "Docker en marcha" || mal "Docker no responde (abre Docker Desktop)"

@@ -451,7 +451,7 @@ dl.glos dt:target+dd{background:var(--accent-soft);border-radius:6px;padding:.2r
 <div class="cmd ia"><div class="os">Prompt para Claude Code · todo el taller</div><pre><code>Antes de hacer nada, comprueba qué está ya hecho y no lo repitas. Quiero montar el taller «MCP en directo» en este ordenador para controlar mi móvil Android con MCP.
 
 1. Clona https://github.com/noelserdna/taller-mcp-movil en esta carpeta y lee su CLAUDE.md y su README.md antes de nada.
-2. Mira qué sistema tengo y qué falta de esto: git, adb (platform-tools), scrcpy y Docker. Instala lo que falte con el gestor de paquetes de mi sistema (winget en Windows, Homebrew en macOS). Si hace falta permiso de administrador, reiniciar o abrir Docker Desktop, avísame y espera.
+2. Mira qué sistema tengo y qué falta de esto: git, adb (platform-tools) y Docker. Instala lo que falte con el gestor de paquetes de mi sistema (winget en Windows, Homebrew en macOS). Si hace falta permiso de administrador, reiniciar o abrir Docker Desktop, avísame y espera.
 3. Cuando Docker esté en marcha, ejecuta bash 1-wordpress.sh.
 4. Pídeme que conecte el móvil por USB, lo desbloquee y acepte la depuración USB. Comprueba con adb devices.
 5. Si la app Android Remote Control MCP (com.danielealbano.androidremotecontrolmcp) no está instalada, descarga el APK «-gms-release» de la última versión en https://github.com/danielealbano/android-remote-control-mcp/releases e instálalo con adb install. Después explícame paso a paso cómo conceder la Accesibilidad en mi móvil y espera a que te lo confirme.
@@ -461,7 +461,7 @@ dl.glos dt:target+dd{background:var(--accent-soft);border-radius:6px;padding:.2r
 No muestres en pantalla ni copies a ningún documento los tokens ni las contraseñas.
 
 Al terminar (o si ya estaba todo hecho), responde solo con esta lista de comprobación, una línea por punto: ✅ si está bien, ❌ si falla (y cómo lo arreglas) o ✋ si me toca a mí:
-- Git, adb, scrcpy y Docker instalados
+- Git, adb y Docker instalados
 - Docker en marcha
 - WordPress responde en http://localhost:8888
 - Servidor MCP wordpress-local registrado
@@ -509,7 +509,7 @@ Cierra con una línea: «Todo en verde» si todo es ✅, o qué falta.</code></p
 <figcaption>Con el prompt del atajo, la IA hace todo lo que se puede hacer desde el ordenador y te avisa en los tres momentos en que hace falta tu mano en el móvil o en Claude Code.</figcaption>
 </figure>
 <p class="tu"><b>Si ya lo tenías todo montado</b>, la IA solo comprueba y responde algo así:</p>
-<div class="resultado" role="img" aria-label="Ejemplo de respuesta con todas las comprobaciones en verde"><pre>✅ Git, adb, scrcpy y Docker instalados
+<div class="resultado" role="img" aria-label="Ejemplo de respuesta con todas las comprobaciones en verde"><pre>✅ Git, adb y Docker instalados
 ✅ Docker en marcha
 ✅ WordPress responde en http://localhost:8888
 ✅ Servidor MCP wordpress-local registrado
@@ -526,14 +526,13 @@ Cierra con una línea: «Todo en verde» si todo es ✅, o qué falta.</code></p
 
 <h2 id="windows">Si usas Windows</h2>
 <p>Montamos el taller en un Mac y el 27 de noviembre de 2026 lo repetimos de cero en un portátil con Windows 10: la parte B, la demo con WordPress, el juego y la proyección de la pantalla funcionaron. La parte A (mobile-mcp) no la probamos en Windows. Estas son las diferencias que encontramos.</p>
-<div class="cmd ia"><div class="os">Prompt para Claude Code · preparar Windows</div><pre><code>Antes de hacer nada, comprueba qué está ya hecho y no lo repitas. Estoy en Windows. Comprueba si tengo Git, adb (Google.PlatformTools), scrcpy (Genymobile.scrcpy) y Docker Desktop (Docker.DockerDesktop), e instala con winget lo que falte. Si Docker Desktop pide permisos de administrador o reiniciar, avísame y espera; después ábrelo y espera a que el motor esté en marcha. Recuerda que esta terminal no verá el PATH nuevo: usa las rutas completas mientras tanto y dime si tengo que reiniciar Claude Code. Para los comandos de adb con rutas usa Git Bash con MSYS_NO_PATHCONV=1.
+<div class="cmd ia"><div class="os">Prompt para Claude Code · preparar Windows</div><pre><code>Antes de hacer nada, comprueba qué está ya hecho y no lo repitas. Estoy en Windows. Comprueba si tengo Git, adb (Google.PlatformTools) y Docker Desktop (Docker.DockerDesktop), e instala con winget lo que falte. Si Docker Desktop pide permisos de administrador o reiniciar, avísame y espera; después ábrelo y espera a que el motor esté en marcha. Recuerda que esta terminal no verá el PATH nuevo: usa las rutas completas mientras tanto y dime si tengo que reiniciar Claude Code. Para los comandos de adb con rutas usa Git Bash con MSYS_NO_PATHCONV=1.
 
 Al terminar (o si ya estaba todo hecho), responde solo con esta lista de comprobación, una línea por punto: ✅ si está bien, ❌ si falla (y cómo lo arreglas) o ✋ si me toca a mí:
 - Git instalado
 - adb instalado
-- scrcpy instalado
 - Docker Desktop instalado y en marcha
-- La terminal encuentra los cuatro programas (si no, reiniciar Claude Code)
+- La terminal encuentra los tres programas (si no, reiniciar Claude Code)
 Cierra con una línea: «Todo en verde» si todo es ✅, o qué falta.</code></pre></div>
 <p class="tu"><b>Lo que harás tú:</b> aceptar el aviso de administrador de Docker Desktop y, si te lo pide, reiniciar Windows.</p>
 <ol class="steps">
@@ -542,9 +541,8 @@ Cierra con una línea: «Todo en verde» si todo es ✅, o qué falta.</code></p
     <p>winget es el gestor de paquetes que trae Windows. En <b>PowerShell</b>:</p>
     <div class="cmd"><div class="os">PowerShell</div><pre><code>winget install Git.Git
 winget install Google.PlatformTools
-winget install Genymobile.scrcpy
 winget install Docker.DockerDesktop</code></pre></div>
-    <p>Git trae <b>Git Bash</b>, la terminal donde vas a ejecutar el resto. platform-tools es adb y scrcpy sirve para ver el móvil en el ordenador. Docker Desktop solo hace falta para el WordPress del apartado «Del móvil a la web»: necesita WSL 2 y puede pedir reiniciar Windows, así que no lo dejes para el último momento.</p>
+    <p>Git trae <b>Git Bash</b>, la terminal donde vas a ejecutar el resto. platform-tools es adb. Docker Desktop solo hace falta para el WordPress del apartado «Del móvil a la web»: necesita WSL 2 y puede pedir reiniciar Windows, así que no lo dejes para el último momento.</p>
   </div></li>
   <li><div>
     <h3>Abre una terminal nueva</h3>
@@ -569,12 +567,6 @@ winget install Docker.DockerDesktop</code></pre></div>
   <li><div>
     <h3>Ojo con <code>curl</code></h3>
     <p>En PowerShell, <code>curl</code> puede ser un alias de otro comando que no entiende las mismas opciones. Escribe <code>curl.exe</code> o usa Git Bash.</p>
-  </div></li>
-  <li><div>
-    <h3>Ver el móvil en el portátil</h3>
-    <p>Para proyectar la pantalla en una sala:</p>
-    <div class="cmd"><pre><code>scrcpy --no-control --no-audio</code></pre></div>
-    <p><code>--no-control</code> solo muestra, sin enviar toques. <code>--no-audio</code> deja el sonido en el móvil; sin esa opción, scrcpy se lo lleva al ordenador. scrcpy trae su propio adb: si su versión no coincide con la de platform-tools, cada uno reinicia el servidor del otro y se cortan las conexiones. En nuestra prueba eran la misma versión.</p>
   </div></li>
 </ol>
 
@@ -975,7 +967,7 @@ Cierra con una línea: «Todo apagado» si todo es ✅, o qué falta.</code></pr
   <dd>Nombre que Docker Desktop da al ordenador desde dentro de un contenedor. Dentro del contenedor, <code>localhost</code> es el propio contenedor; para llegar a algo que escucha en tu ordenador hay que usar este nombre.</dd>
 </dl>
 
-<footer>Guía del taller «MCP en directo», Madrid Innovation Lab, 27 de noviembre de 2026. Probado con un Redmi Note 10 Pro (Android 13, MIUI 14), mobile-mcp 1.0.20 y Android Remote Control MCP 1.13.0, en un Mac y en un portátil con Windows 10 (Docker Desktop, adb 1.0.41, scrcpy 5.0.1). Las revisiones de seguridad corresponden a esas versiones; vuelve a mirar los cambios antes de actualizar. Material completo en <a href="https://github.com/noelserdna/taller-mcp-movil">github.com/noelserdna/taller-mcp-movil</a>.</footer>
+<footer>Guía del taller «MCP en directo», Madrid Innovation Lab, 27 de noviembre de 2026. Probado con un Redmi Note 10 Pro (Android 13, MIUI 14), mobile-mcp 1.0.20 y Android Remote Control MCP 1.13.0, en un Mac y en un portátil con Windows 10 (Docker Desktop, adb 1.0.41). Las revisiones de seguridad corresponden a esas versiones; vuelve a mirar los cambios antes de actualizar. Material completo en <a href="https://github.com/noelserdna/taller-mcp-movil">github.com/noelserdna/taller-mcp-movil</a>.</footer>
 </div>
 
 <script>

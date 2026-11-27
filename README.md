@@ -25,7 +25,7 @@ su arreglo o ✋ si te toca a ti, y «Todo en verde» al final.
 Antes de hacer nada, comprueba qué está ya hecho y no lo repitas. Quiero montar el taller «MCP en directo» en este ordenador para controlar mi móvil Android con MCP.
 
 1. Clona https://github.com/noelserdna/taller-mcp-movil en esta carpeta y lee su CLAUDE.md y su README.md antes de nada.
-2. Mira qué sistema tengo y qué falta de esto: git, adb (platform-tools), scrcpy y Docker. Instala lo que falte con el gestor de paquetes de mi sistema (winget en Windows, Homebrew en macOS). Si hace falta permiso de administrador, reiniciar o abrir Docker Desktop, avísame y espera.
+2. Mira qué sistema tengo y qué falta de esto: git, adb (platform-tools) y Docker. Instala lo que falte con el gestor de paquetes de mi sistema (winget en Windows, Homebrew en macOS). Si hace falta permiso de administrador, reiniciar o abrir Docker Desktop, avísame y espera.
 3. Cuando Docker esté en marcha, ejecuta bash 1-wordpress.sh.
 4. Pídeme que conecte el móvil por USB, lo desbloquee y acepte la depuración USB. Comprueba con adb devices.
 5. Si la app Android Remote Control MCP (com.danielealbano.androidremotecontrolmcp) no está instalada, descarga el APK «-gms-release» de la última versión en https://github.com/danielealbano/android-remote-control-mcp/releases e instálalo con adb install. Después explícame paso a paso cómo conceder la Accesibilidad en mi móvil y espera a que te lo confirme.
@@ -35,7 +35,7 @@ Antes de hacer nada, comprueba qué está ya hecho y no lo repitas. Quiero monta
 No muestres en pantalla ni copies a ningún documento los tokens ni las contraseñas.
 
 Al terminar (o si ya estaba todo hecho), responde solo con esta lista de comprobación, una línea por punto: ✅ si está bien, ❌ si falla (y cómo lo arreglas) o ✋ si me toca a mí:
-- Git, adb, scrcpy y Docker instalados
+- Git, adb y Docker instalados
 - Docker en marcha
 - WordPress responde en http://localhost:8888
 - Servidor MCP wordpress-local registrado
@@ -61,7 +61,6 @@ el apagado final.
 | `1-wordpress.sh` | Levanta WordPress con Docker y lo registra en Claude Code como MCP `wordpress-local` |
 | `2-movil.sh` | Configura el móvil por adb y lo registra como MCP `android-redmi` (por cable o por Wi‑Fi) |
 | `3-comprobar.sh` | Diagnóstico de solo lectura: dice qué falla y qué script lo arregla |
-| `ver-pantalla.sh` | Muestra la pantalla del móvil en el ordenador con scrcpy |
 | `docker-compose.yml` | WordPress + MariaDB en `http://localhost:8888` |
 | `plugins/taller-mcp/` | Plugin propio con dos habilidades MCP: listar entradas y crear **borradores** (nunca publica) |
 | `plugins/mcp-adapter/` | El [MCP Adapter oficial de WordPress](https://github.com/WordPress/mcp-adapter) (GPL‑2.0) |
@@ -74,7 +73,7 @@ el apagado final.
 - Un móvil con **Android 13 o superior** y la app
   [Android Remote Control MCP](https://github.com/danielealbano/android-remote-control-mcp) instalada,
   con el permiso de Accesibilidad concedido. La guía explica cómo (parte B).
-- [Claude Code](https://claude.com/claude-code), adb, Docker y, si quieres proyectar, scrcpy.
+- [Claude Code](https://claude.com/claude-code), adb y Docker.
 - Un cable USB que transmita datos.
 
 ### Instalación en Windows
@@ -84,7 +83,6 @@ En **PowerShell**:
 ```powershell
 winget install Git.Git
 winget install Google.PlatformTools
-winget install Genymobile.scrcpy
 winget install Docker.DockerDesktop
 ```
 
@@ -95,7 +93,6 @@ los programas nuevos. Los scripts se ejecutan en **Git Bash**, no en PowerShell 
 
 ```bash
 brew install --cask android-platform-tools
-brew install scrcpy
 ```
 
 Y un gestor de contenedores compatible con `docker compose`. Comprueba que los contenedores llegan
@@ -140,5 +137,4 @@ la [guía](https://noelserdna.github.io/taller-mcp-movil/#seguridad). Lo mínimo
 ## Probado con
 
 Redmi Note 10 Pro (Android 13, MIUI 14), Android Remote Control MCP 1.13.0, MCP Adapter 0.7.2 y
-WordPress 7.1.5, en un Mac y en un portátil con Windows 10 (Docker Desktop, adb 1.0.41,
-scrcpy 5.0.1).
+WordPress 7.1.5, en un Mac y en un portátil con Windows 10 (Docker Desktop, adb 1.0.41).

@@ -11,7 +11,6 @@ Estás en la carpeta del material del taller. Con estos scripts Claude Code cont
 | `1-wordpress.sh` | Levanta WordPress con Docker y registra el MCP `wordpress-local` |
 | `2-movil.sh` | Configura el móvil por adb y registra el MCP `android-redmi` (`usb` por defecto, o `wifi`) |
 | `3-comprobar.sh` | Diagnóstico de solo lectura: dice qué falla y qué script lo arregla |
-| `ver-pantalla.sh` | Abre scrcpy para ver la pantalla del móvil |
 | `docker-compose.yml`, `plugins/` | WordPress + MariaDB, el MCP Adapter oficial y el plugin propio `taller-mcp` |
 | `juego/` | Tres en raya con estética de terminal |
 | `eventos/receptor.py` | Filtro de prueba para el Event Channel del móvil |
@@ -78,8 +77,6 @@ el elemento `estado`. No esperes a que te digan «te toca»: tras tu jugada, `wa
   (`bash 2-movil.sh` lo repone); como último recurso, `bash 2-movil.sh wifi`.
 - **El servidor del móvil cierra la conexión**: se activó HTTPS en la app. `bash 2-movil.sh` lo
   vuelve a dejar en HTTP.
-- **scrcpy se lleva el sonido del móvil al ordenador.** `ver-pantalla.sh` lo lanza con `--no-audio`.
-  `--stay-awake` no se puede combinar con `--no-control`.
 - **Git Bash convierte rutas** que empiezan por `/` en rutas de Windows. Los scripts ya ponen
   `MSYS_NO_PATHCONV=1`; si lanzas a mano un `docker exec` o un `adb shell` con rutas, ponlo tú también.
 - **`curl -o /dev/null` falla con el código 23 en Git Bash** si está puesto `MSYS_NO_PATHCONV=1`.
